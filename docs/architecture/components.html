@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Components — Zazu Architecture</title>
+  <style>
+    /* =====================================================
+       DESIGN TOKENS — Zazu / Nyche Family System
+       Extends architecture/index.html token system.
+       Zone-bg tokens added for component page.
+       ===================================================== */
+    :root {
+      /* Core palette — matches architecture/index.html exactly */
+      --ground:          #f7f8fc;
+      --text:            #1a1f2e;
+      --accent:          #6240a8;
+      --accent-2:        #c0603a;
+      --midnight:        #0f1623;
+      --surface:         #ffffff;
+      --border:          #e2e8f0;
+      --text-secondary:  #5a6478;
+
+      /* Zone colors (spec values, same as existing system) */
+      --color-family:     #c0603a;   --bg-family:     #fdf2ee;
+      --color-interface:  #2b7bbd;   --bg-interface:  #eef5fc;
+      --color-ai:         #6240a8;   --bg-ai:         #f3f0fa;
+      --color-data:       #357a57;   --bg-data:       #eef7f2;
+      --color-automation: #c26b18;   --bg-automation: #fef5ec;
+      --color-external:   #6b7a90;   --bg-external:   #f4f5f7;
+
+      /* Shorthand aliases used in existing system */
+      --zone-family:      #c0603a;
+      --zone-interface:   #2b7bbd;
+      --zone-ai:          #6240a8;
+      --zone-data:        #357a57;
+      --zone-automation:  #c26b18;
+      --zone-external:    #6b7a90;
+
+      /* Typography */
+      --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      --font-ui:   system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+      /* Geometry */
+      --radius-card:  10px;
+      --shadow-card:  0 1px 4px rgba(0,0,0,0.06);
+      --max-width:    1200px;
+      --sidebar-w:    200px;
+      --nav-h:        52px;
+    }
+
+    /* =====================================================
+       RESET & BASE
+       ===================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    body {
+      background: var(--ground);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    a:hover { opacity: 0.75; }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-body);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #f1f5f9;
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+
+    /* =====================================================
+       NAV — sticky dark bar, matches architecture/index.html
+       ===================================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--midnight);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: var(--nav-h);
+    }
+
+    .nav-wordmark {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-right: auto;
+      white-space: nowrap;
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #cbd5e0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      opacity: 1;
+    }
+
+    .nav-links a.active {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 4px;
+      padding: 4px 10px;
+      opacity: 1;
+    }
+
+    .nav-links a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-wordmark { display: none; }
+      .nav-links a { padding: 6px 9px; font-size: 13px; }
+    }
+
+    /* =====================================================
+       PAGE WRAPPER
+       ===================================================== */
+    .page-wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =====================================================
+       PAGE HEADER (below nav, above two-col layout)
+       ===================================================== */
+    .page-header {
+      padding: 40px 0 36px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+
+    .page-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 680px;
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       TWO-COLUMN LAYOUT: sidebar + main
+       ===================================================== */
+    .layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+      padding-top: 36px;
+      padding-bottom: 80px;
+    }
+
+    /* =====================================================
+       SIDEBAR — sticky zone nav
+       ===================================================== */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: calc(var(--nav-h) + 20px);
+      align-self: flex-start;
+    }
+
+    .sidebar-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-nav li a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 7px 10px 7px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.12s ease, color 0.12s ease;
+      line-height: 1.3;
+    }
+
+    .sidebar-nav li a:hover {
+      background: rgba(98, 64, 168, 0.06);
+      color: var(--text);
+      opacity: 1;
+    }
+
+    .sidebar-nav li a.sidebar-active {
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(98, 64, 168, 0.07);
+    }
+
+    .sidebar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .sidebar-nav li a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Hide sidebar at narrow viewports */
+    @media (max-width: 899px) {
+      .sidebar { display: none; }
+      .layout { gap: 0; }
+    }
+
+    /* =====================================================
+       MAIN CONTENT
+       ===================================================== */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* =====================================================
+       ZONE SECTION — the outer container with watermark
+       ===================================================== */
+    .zone-section {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      margin-bottom: 32px;
+      padding: 0 0 4px;
+    }
+
+    /* Ghost watermark label — the aesthetic risk */
+    .zone-watermark {
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 96px;
+      font-weight: 800;
+      font-family: var(--font-ui);
+      white-space: nowrap;
+      letter-spacing: -2px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      line-height: 1;
+    }
+
+    /* =====================================================
+       ZONE HEADER BAR
+       ===================================================== */
+    .zone-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px 13px;
+      border-radius: 10px 10px 0 0;
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .zone-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .zone-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .zone-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      margin-left: auto;
+      opacity: 0.75;
+      letter-spacing: 0.04em;
+    }
+
+    /* =====================================================
+       CARDS GRID inside each zone
+       ===================================================== */
+    .zone-body {
+      position: relative;
+      z-index: 1;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .zone-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .zone-body.triple-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 700px) {
+      .zone-body,
+      .zone-body.triple-col { grid-template-columns: 1fr; }
+    }
+
+    /* Wide card — spans full grid width */
+    .card-wide {
+      grid-column: 1 / -1;
+    }
+
+    /* =====================================================
+       COMPONENT CARD
+       ===================================================== */
+    .comp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* Card top row: name + type badge */
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .card-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .type-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.6;
+    }
+
+    /* Type badge color variants */
+    .badge-interface  { background: var(--bg-interface);  color: var(--color-interface); }
+    .badge-ai         { background: var(--bg-ai);         color: var(--color-ai); }
+    .badge-data       { background: var(--bg-data);       color: var(--color-data); }
+    .badge-automation { background: var(--bg-automation); color: var(--color-automation); }
+    .badge-external   { background: var(--bg-external);   color: var(--color-external); }
+
+    /* Card description */
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    /* Technical details block */
+    .card-tech-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 8px;
+      margin-top: 2px;
+    }
+
+    .card-tech-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .card-tech-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .tech-key {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 80px;
+    }
+
+    .tech-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    /* Deps (reads from / writes to) */
+    .card-deps {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .dep-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .dep-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      width: 80px;
+    }
+
+    .dep-vals {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* =====================================================
+       BOARD TOOLS TABLE
+       ===================================================== */
+    .tools-table-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-top: 0;
+      grid-column: 1 / -1;
+    }
+
+    .tools-table-header {
+      padding: 14px 20px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tools-table-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0;
+    }
+
+    .tools-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .tools-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--ground);
+    }
+
+    .tools-table td {
+      padding: 9px 20px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .tools-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tools-table tr:nth-child(odd) td {
+      background: #f8fafc;
+    }
+
+    .tools-table tr:nth-child(even) td {
+      background: var(--surface);
+    }
+
+    .tools-table td:first-child,
+    .tools-table td:nth-child(2) {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      white-space: nowrap;
+      color: var(--accent);
+    }
+
+    .tools-table td:last-child {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 600px) {
+      .tools-table-wrapper { overflow-x: auto; }
+    }
+
+    /* =====================================================
+       SCHEMA CODE BLOCK
+       ===================================================== */
+    .schema-block {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 10px;
+    }
+
+    /* =====================================================
+       TECHNICAL NOTES SECTION
+       ===================================================== */
+    .tech-notes-section {
+      margin-top: 48px;
+    }
+
+    .tech-notes-heading {
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .tech-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .tech-notes-grid { grid-template-columns: 1fr; }
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-left-style: solid;
+      border-radius: 8px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .callout-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .callout-body {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .callout-data        { border-left-color: var(--color-data);       background: var(--bg-data); }
+    .callout-automation  { border-left-color: var(--color-automation); background: var(--bg-automation); }
+    .callout-ai          { border-left-color: var(--color-ai);         background: var(--bg-ai); }
+    .callout-family      { border-left-color: var(--color-family);     background: var(--bg-family); }
+
+    /* JSON inside callout */
+    .callout .schema-block {
+      background: rgba(255,255,255,0.65);
+      border-color: rgba(0,0,0,0.08);
+      font-size: 11.5px;
+      margin-top: 12px;
+    }
+
+    /* =====================================================
+       AUTOMATION CARD EXTRAS (label + schedule)
+       ===================================================== */
+    .card-automation-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--bg-automation);
+      border-radius: 7px;
+      border: 1px solid rgba(194, 107, 24, 0.15);
+    }
+
+    .automation-meta-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .automation-meta-key {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-automation);
+      white-space: nowrap;
+      width: 72px;
+      flex-shrink: 0;
+    }
+
+    .automation-meta-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    /* =====================================================
+       ZONE-SPECIFIC BACKGROUND + HEADER COLORS
+       ===================================================== */
+
+    /* INTERFACES */
+    .zone-interfaces {
+      background: var(--bg-interface);
+      border: 1px solid rgba(43, 123, 189, 0.15);
+    }
+    .zone-interfaces .zone-header {
+      background: rgba(43, 123, 189, 0.10);
+    }
+    .zone-interfaces .zone-name { color: var(--color-interface); }
+    .zone-interfaces .zone-count { color: var(--color-interface); }
+    .zone-interfaces .zone-watermark { color: rgba(43, 123, 189, 0.07); }
+
+    /* AI CORE */
+    .zone-ai {
+      background: var(--bg-ai);
+      border: 1px solid rgba(98, 64, 168, 0.15);
+    }
+    .zone-ai .zone-header {
+      background: rgba(98, 64, 168, 0.09);
+    }
+    .zone-ai .zone-name { color: var(--color-ai); }
+    .zone-ai .zone-count { color: var(--color-ai); }
+    .zone-ai .zone-watermark { color: rgba(98, 64, 168, 0.07); }
+
+    /* DATA STORES */
+    .zone-data {
+      background: var(--bg-data);
+      border: 1px solid rgba(53, 122, 87, 0.15);
+    }
+    .zone-data .zone-header {
+      background: rgba(53, 122, 87, 0.09);
+    }
+    .zone-data .zone-name { color: var(--color-data); }
+    .zone-data .zone-count { color: var(--color-data); }
+    .zone-data .zone-watermark { color: rgba(53, 122, 87, 0.07); }
+
+    /* AUTOMATION */
+    .zone-automation {
+      background: var(--bg-automation);
+      border: 1px solid rgba(194, 107, 24, 0.15);
+    }
+    .zone-automation .zone-header {
+      background: rgba(194, 107, 24, 0.09);
+    }
+    .zone-automation .zone-name { color: var(--color-automation); }
+    .zone-automation .zone-count { color: var(--color-automation); }
+    .zone-automation .zone-watermark { color: rgba(194, 107, 24, 0.07); }
+
+    /* EXTERNAL */
+    .zone-external {
+      background: var(--bg-external);
+      border: 1px solid rgba(107, 122, 144, 0.15);
+    }
+    .zone-external .zone-header {
+      background: rgba(107, 122, 144, 0.09);
+    }
+    .zone-external .zone-name { color: var(--color-external); }
+    .zone-external .zone-count { color: var(--color-external); }
+    .zone-external .zone-watermark { color: rgba(107, 122, 144, 0.07); }
+
+    /* SYSTEM HEALTH (reuses AI zone colors) */
+    .zone-health {
+      background: var(--bg-ai);
+      border: 1px solid rgba(98, 64, 168, 0.15);
+    }
+    .zone-health .zone-header {
+      background: rgba(98, 64, 168, 0.09);
+    }
+    .zone-health .zone-name { color: var(--color-ai); }
+    .zone-health .zone-count { color: var(--color-ai); }
+    .zone-health .zone-watermark { color: rgba(98, 64, 168, 0.07); }
+
+    /* =====================================================
+       SITE FOOTER
+       ===================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 40px 0 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <span class="nav-wordmark">Zazu</span>
+      <ul class="nav-links" role="list">
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="components.html" class="active" aria-current="page">Components</a></li>
+        <li><a href="data-flows.html">Data Flows</a></li>
+        <li><a href="user-scenarios.html">Scenarios</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE WRAPPER -->
+  <div class="page-wrapper">
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+      <span class="page-eyebrow">Architecture · Components</span>
+      <h1 class="page-title">Every moving part</h1>
+      <p class="page-subtitle">
+        Six zones, 28 components. Each entry documents what a piece does, what it reads,
+        and what it writes — so the system is legible at a glance without reading source code.
+      </p>
+    </header>
+
+    <!-- TWO-COLUMN LAYOUT -->
+    <div class="layout">
+
+      <!-- SIDEBAR ZONE NAV -->
+      <aside class="sidebar" aria-label="Zone navigation">
+        <span class="sidebar-label">Jump to zone</span>
+        <ul class="sidebar-nav" role="list">
+          <li>
+            <a href="#interfaces" id="nav-interfaces">
+              <span class="sidebar-dot" style="background: var(--color-interface);"></span>
+              Interfaces
+            </a>
+          </li>
+          <li>
+            <a href="#ai-core" id="nav-ai-core">
+              <span class="sidebar-dot" style="background: var(--color-ai);"></span>
+              AI Core
+            </a>
+          </li>
+          <li>
+            <a href="#data" id="nav-data">
+              <span class="sidebar-dot" style="background: var(--color-data);"></span>
+              Data Stores
+            </a>
+          </li>
+          <li>
+            <a href="#automation" id="nav-automation">
+              <span class="sidebar-dot" style="background: var(--color-automation);"></span>
+              Automation
+            </a>
+          </li>
+          <li>
+            <a href="#external" id="nav-external">
+              <span class="sidebar-dot" style="background: var(--color-external);"></span>
+              External
+            </a>
+          </li>
+          <li>
+            <a href="#health" id="nav-health">
+              <span class="sidebar-dot" style="background: var(--color-ai);"></span>
+              System Health
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content" id="main">
+
+        <!-- ================================================
+             ZONE 1: INTERFACES
+             ================================================ -->
+        <section class="zone-section zone-interfaces" id="interfaces" aria-labelledby="zone-interfaces-heading">
+          <div class="zone-watermark" aria-hidden="true">INTERFACES</div>
+          <div class="zone-header">
+            <span class="zone-icon" aria-hidden="true">📱</span>
+            <span class="zone-name" id="zone-interfaces-heading">Interfaces</span>
+            <span class="zone-count">2 components</span>
+          </div>
+
+          <div class="zone-body">
+
+            <!-- iMessage Channel -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">iMessage Channel</span>
+                <span class="type-badge badge-interface">Interface</span>
+              </div>
+              <p class="card-desc">Delivers family iMessages to Claude's active session via the MCP plugin, providing the primary real-time interaction channel.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Plugin</span>
+                  <span class="tech-val">plugin:imessage@claude-plugins-official</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Session</span>
+                  <span class="tech-val">tmux: claude-imessage</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Launch</span>
+                  <span class="tech-val">run-imessage-channel.sh</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Monitors</span>
+                  <span class="tech-val">zazunyche@gmail.com</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Availability</span>
+                  <span class="tech-val">24/7</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Allowlist</span>
+                  <span class="tech-val">+16173353840 (Dad), +16175438839 (Mom)</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">iMessage (Apple Messages), ~/.zazu-config (allowlist)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">iMessage (replies via MCP reply tool)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Board Web App -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Board Web App</span>
+                <span class="type-badge badge-interface">Interface</span>
+              </div>
+              <p class="card-desc">Serves the task board UI over Tailscale, letting family view and manage tasks from any device on the network.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Server</span>
+                  <span class="tech-val">server.js (Node.js)</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Port</span>
+                  <span class="tech-val">3000</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Internal IP</span>
+                  <span class="tech-val">100.90.94.15:3000 (Tailscale)</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Auth</span>
+                  <span class="tech-val">Bearer token + gate password</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Config</span>
+                  <span class="tech-val">~/.zazu-config</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Keep-alive</span>
+                  <span class="tech-val">com.zazu.board-server (launchd)</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">board-data.json, ~/.zazu-config</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">board-data.json (via board-tools)</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /zone-body -->
+        </section>
+
+
+        <!-- ================================================
+             ZONE 2: AI CORE
+             ================================================ -->
+        <section class="zone-section zone-ai" id="ai-core" aria-labelledby="zone-ai-heading">
+          <div class="zone-watermark" aria-hidden="true">AI CORE</div>
+          <div class="zone-header">
+            <span class="zone-icon" aria-hidden="true">🧠</span>
+            <span class="zone-name" id="zone-ai-heading">AI Core</span>
+            <span class="zone-count">3 components</span>
+          </div>
+
+          <div class="zone-body">
+
+            <!-- Claude LLM -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Claude LLM</span>
+                <span class="type-badge badge-ai">AI</span>
+              </div>
+              <p class="card-desc">The main reasoning engine — reads messages, decides what tools to call, and composes replies for every real-time interaction.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Model</span>
+                  <span class="tech-val">Anthropic Sonnet (API)</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Tools</span>
+                  <span class="tech-val">board-tools, osascript, bash, IMAP, MCP</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Memory</span>
+                  <span class="tech-val">~/.claude/projects/.../memory/*.md</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Session</span>
+                  <span class="tech-val">tmux claude-imessage</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">iMessage (via MCP), memory/*.md, board-data.json, Gmail IMAP</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">iMessage (replies), board-data.json (via tools), Apple Calendar (via osascript), memory/*.md</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hermes Bridge -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Hermes Bridge</span>
+                <span class="type-badge badge-ai">AI</span>
+              </div>
+              <p class="card-desc">Routes deterministic subtasks to a local Ollama model (qwen3:4b) for tasks that don't need full Claude — no cloud calls, no --yolo flag.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">File</span>
+                  <span class="tech-val">board-tools/hermes-bridge.js</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Model</span>
+                  <span class="tech-val">qwen3:4b (local Ollama)</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Guardrails</span>
+                  <span class="tech-val">no --yolo, restricted toolsets, local-only</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">board-data.json, task context</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">board-data.json (via board-tools)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Board Tools card — wide -->
+            <div class="comp-card card-wide">
+              <div class="card-header">
+                <span class="card-name">Board Tools (11)</span>
+                <span class="type-badge badge-ai">AI</span>
+              </div>
+              <p class="card-desc">A suite of 11 Node.js CLI tools that Claude calls to read and write the task board, compose briefs, and manage task lifecycle.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Runtime</span>
+                  <span class="tech-val">Node.js CLI</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Location</span>
+                  <span class="tech-val">board-tools/</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Data target</span>
+                  <span class="tech-val">board-data.json</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Board Tools table — wide -->
+            <div class="tools-table-wrapper card-wide">
+              <div class="tools-table-header">
+                <span class="tools-table-title">All 11 Board Tools</span>
+              </div>
+              <div style="overflow-x: auto;">
+                <table class="tools-table" aria-label="Board tools reference">
+                  <thead>
+                    <tr>
+                      <th scope="col">Tool</th>
+                      <th scope="col">File</th>
+                      <th scope="col">Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>add</td>
+                      <td>add.js</td>
+                      <td>Create new tasks</td>
+                    </tr>
+                    <tr>
+                      <td>read</td>
+                      <td>read.js</td>
+                      <td>Read tasks (filtered/sorted)</td>
+                    </tr>
+                    <tr>
+                      <td>update</td>
+                      <td>update.js</td>
+                      <td>Update fields: stage, owner, priority, notes, dueDate, snooze, zazuNotes</td>
+                    </tr>
+                    <tr>
+                      <td>move</td>
+                      <td>move.js</td>
+                      <td>Stage transitions: idea→research→active→assigned→done</td>
+                    </tr>
+                    <tr>
+                      <td>compose-brief</td>
+                      <td>compose-brief.js</td>
+                      <td>Generate numbered daily brief; write logs/brief-index.json</td>
+                    </tr>
+                    <tr>
+                      <td>zazu-context</td>
+                      <td>zazu-context.js</td>
+                      <td>Build context block for AI prompts</td>
+                    </tr>
+                    <tr>
+                      <td>mark-briefed</td>
+                      <td>mark-briefed.js</td>
+                      <td>Mark tasks as included in brief</td>
+                    </tr>
+                    <tr>
+                      <td>mark-reminded</td>
+                      <td>mark-reminded.js</td>
+                      <td>Mark tasks as reminded</td>
+                    </tr>
+                    <tr>
+                      <td>auto-close-events</td>
+                      <td>auto-close-events.js</td>
+                      <td>Auto-close past calendar events</td>
+                    </tr>
+                    <tr>
+                      <td>hermes-bridge</td>
+                      <td>hermes-bridge.js</td>
+                      <td>Interface to local Ollama (Hermes)</td>
+                    </tr>
+                    <tr>
+                      <td>subtask</td>
+                      <td>subtask.js</td>
+                      <td>Manage task subtasks</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div><!-- /zone-body -->
+        </section>
+
+
+        <!-- ================================================
+             ZONE 3: DATA STORES
+             ================================================ -->
+        <section class="zone-section zone-data" id="data" aria-labelledby="zone-data-heading">
+          <div class="zone-watermark" aria-hidden="true">DATA STORES</div>
+          <div class="zone-header">
+            <span class="zone-icon" aria-hidden="true">🗄️</span>
+            <span class="zone-name" id="zone-data-heading">Data Stores</span>
+            <span class="zone-count">6 components</span>
+          </div>
+
+          <div class="zone-body triple-col">
+
+            <!-- board-data.json -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">board-data.json</span>
+                <span class="type-badge badge-data">Data</span>
+              </div>
+              <p class="card-desc">The central task store — 203KB of structured task records, written atomically and committed nightly.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Size</span>
+                  <span class="tech-val">203KB</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Writes</span>
+                  <span class="tech-val">atomic tmp→rename</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Git</span>
+                  <span class="tech-val">nightly via midnight-commit.sh</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Tests</span>
+                  <span class="tech-val">11/11 schema validation pass</span>
+                </div>
+              </div>
+              <span class="card-tech-label">Key fields</span>
+              <pre class="schema-block">{
+  id, title, owner, stage, priority,
+  dueDate, notes, zazuNotes, source,
+  stageHistory[], history[],
+  briefCount, snoozedUntil,
+  pendingReminders[]
+}</pre>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">board-tools (all), compose-brief.js, server.js</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">add.js, update.js, move.js, mark-briefed.js</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Apple Calendar -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Apple Calendar "Family"</span>
+                <span class="type-badge badge-data">Data</span>
+              </div>
+              <p class="card-desc">The family's shared iCloud calendar — Zazu writes events here via osascript; it syncs to both parents' phones automatically.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Calendar</span>
+                  <span class="tech-val">Family</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Write method</span>
+                  <span class="tech-val">osascript → Calendar.app</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Sync</span>
+                  <span class="tech-val">iCloud → both phones</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Rule</span>
+                  <span class="tech-val">NEVER Google Calendar</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">n/a (write-only from Zazu)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">iCloud (via Calendar.app)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gmail IMAP -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Gmail IMAP</span>
+                <span class="type-badge badge-data">Data</span>
+              </div>
+              <p class="card-desc">The household's primary email inbox — scanned every 2h for action items and periodically for Primrose school communications.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Account</span>
+                  <span class="tech-val">zazunyche@gmail.com</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Auth</span>
+                  <span class="tech-val">app password in ~/.zazu-email-creds</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Library</span>
+                  <span class="tech-val">Python imaplib</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Processed IDs</span>
+                  <span class="tech-val">logs/gmail-processed-ids.txt</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">Gmail IMAP server</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">logs/gmail-processed-ids.txt</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- preferences.json -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">preferences.json</span>
+                <span class="type-badge badge-data">Data</span>
+              </div>
+              <p class="card-desc">Tracks family preferences — restaurants (with per-visit notes and go-to orders), travel, food, and drink — so Claude can reference them in conversation.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Path</span>
+                  <span class="tech-val">preferences/preferences.json</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Categories</span>
+                  <span class="tech-val">restaurants, travel (airline/hotel/seat), food, drinks, general</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">Claude LLM (on request)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">(updated by Claude on new preferences)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- AJ Interests Profile -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">AJ Interests Profile</span>
+                <span class="type-badge badge-data">Data</span>
+              </div>
+              <p class="card-desc">A rolling log of AJ's (22mo) interest themes — appended weekly by aj-weekly.py based on ProCare daily summaries.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Path</span>
+                  <span class="tech-val">~/Documents/aj-interests-profile.md</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Format</span>
+                  <span class="tech-val">weekly append, Markdown</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Updated by</span>
+                  <span class="tech-val">aj-weekly.py (Friday 9pm)</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Themes</span>
+                  <span class="tech-val">art, music, books, animals, numbers, sharing, etc.</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">aj-weekly.py</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">(appended by aj-weekly.py)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Memory Files -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Memory Files</span>
+                <span class="type-badge badge-data">Data</span>
+              </div>
+              <p class="card-desc">Markdown files Claude reads at session start to reload standing rules, past decisions, and family context — the closest thing to persistent memory across Claude restarts.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Path</span>
+                  <span class="tech-val">~/.claude/projects/.../memory/*.md</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Index</span>
+                  <span class="tech-val">MEMORY.md</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Managed</span>
+                  <span class="tech-val">by Claude LLM manually</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">Claude LLM (on session start)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">(written by Claude during sessions)</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /zone-body -->
+        </section>
+
+
+        <!-- ================================================
+             ZONE 4: AUTOMATION
+             ================================================ -->
+        <section class="zone-section zone-automation" id="automation" aria-labelledby="zone-automation-heading">
+          <div class="zone-watermark" aria-hidden="true">AUTOMATION</div>
+          <div class="zone-header">
+            <span class="zone-icon" aria-hidden="true">⏱</span>
+            <span class="zone-name" id="zone-automation-heading">Automation</span>
+            <span class="zone-count">6 launchd jobs</span>
+          </div>
+
+          <div class="zone-body triple-col">
+
+            <!-- board-briefing -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">board-briefing</span>
+                <span class="type-badge badge-automation">Automation</span>
+              </div>
+              <div class="card-automation-meta">
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Label</span>
+                  <span class="automation-meta-val">com.zazu.board-briefing</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Schedule</span>
+                  <span class="automation-meta-val">Daily 7:00am</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Script</span>
+                  <span class="automation-meta-val">board-briefing.sh</span>
+                </div>
+              </div>
+              <p class="card-desc">Reads board-data.json, groups tasks by urgency (Overdue / This week / Open / Later), numbers them 1→N, sends personalized brief to Dad then Mom via iMessage, and writes brief-index.json so replies can be resolved to task IDs.</p>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">logs/brief-index.json, iMessage (Dad + Mom)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Alerts</span>
+                  <span class="dep-vals">none (passive; relies on iMessage delivery)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- gmail-scan -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">gmail-scan</span>
+                <span class="type-badge badge-automation">Automation</span>
+              </div>
+              <div class="card-automation-meta">
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Label</span>
+                  <span class="automation-meta-val">com.zazu.gmail-scan</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Schedule</span>
+                  <span class="automation-meta-val">Every 2 hours</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Script</span>
+                  <span class="automation-meta-val">gmail-scan.sh</span>
+                </div>
+              </div>
+              <p class="card-desc">Connects to Gmail via IMAP, reads unprocessed household emails, extracts action items using Claude, creates board tasks via add.js, and marks emails processed.</p>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">board-data.json (via add.js), logs/gmail-processed-ids.txt</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Alerts</span>
+                  <span class="dep-vals">none</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- newsletter-scan -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">newsletter-scan</span>
+                <span class="type-badge badge-automation">Automation</span>
+              </div>
+              <div class="card-automation-meta">
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Label</span>
+                  <span class="automation-meta-val">com.zazu.newsletter-scan</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Schedule</span>
+                  <span class="automation-meta-val">Daily 9:00am</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Script</span>
+                  <span class="automation-meta-val">newsletter-scan.sh</span>
+                </div>
+              </div>
+              <p class="card-desc">Scans Gmail for Primrose monthly newsletters, extracts school events using local regex (no cloud model), and adds them to Apple Calendar via osascript. AJ's daily ProCare summaries are not processed here — interest profile only.</p>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">Apple Calendar (via osascript)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Alerts</span>
+                  <span class="dep-vals">none</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- aj-weekly -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">aj-weekly</span>
+                <span class="type-badge badge-automation">Automation</span>
+              </div>
+              <div class="card-automation-meta">
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Label</span>
+                  <span class="automation-meta-val">com.zazu.aj-weekly</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Schedule</span>
+                  <span class="automation-meta-val">Friday 9:00pm</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Script</span>
+                  <span class="automation-meta-val">aj-weekly.sh</span>
+                </div>
+              </div>
+              <p class="card-desc">Reads last 7 days of ProCare "Daily summary" emails, extracts "Learning Summary:" lines via regex, keyword-matches to 9 interest themes, deduplicates, appends to aj-interests-profile.md, and sends a digest iMessage to Dad and Mom.</p>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">~/Documents/aj-interests-profile.md, iMessage (Dad + Mom)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Alerts</span>
+                  <span class="dep-vals">digest iMessage to Dad + Mom</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- connectivity-watchdog -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">connectivity-watchdog</span>
+                <span class="type-badge badge-automation">Automation</span>
+              </div>
+              <div class="card-automation-meta">
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Label</span>
+                  <span class="automation-meta-val">com.zazu.connectivity-watchdog</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Schedule</span>
+                  <span class="automation-meta-val">Every 15 minutes</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Script</span>
+                  <span class="automation-meta-val">connectivity-watchdog.sh</span>
+                </div>
+              </div>
+              <p class="card-desc">Pings Anthropic API and GitHub. Texts Dad only on DOWN→UP or UP→DOWN state transitions — not on every check. 6-hour alert throttle prevents spam during prolonged outages.</p>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">(stateful in memory / log)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Alerts</span>
+                  <span class="dep-vals">iMessage to Dad on state transitions; 6h throttle</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- deadman-heartbeat -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">deadman-heartbeat</span>
+                <span class="type-badge badge-automation">Automation</span>
+              </div>
+              <div class="card-automation-meta">
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Label</span>
+                  <span class="automation-meta-val">com.zazu.deadman-heartbeat</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Schedule</span>
+                  <span class="automation-meta-val">Daily 3:00am</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Script</span>
+                  <span class="automation-meta-val">deadman-heartbeat.sh</span>
+                </div>
+              </div>
+              <p class="card-desc">A liveness ping — ensures at least one scheduled job runs each day. Writes to log so a gap in the log means the system stopped.</p>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">logs/deadman-heartbeat.log</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Alerts</span>
+                  <span class="dep-vals">none (log-only)</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /zone-body -->
+        </section>
+
+
+        <!-- ================================================
+             ZONE 5: EXTERNAL
+             ================================================ -->
+        <section class="zone-section zone-external" id="external" aria-labelledby="zone-external-heading">
+          <div class="zone-watermark" aria-hidden="true">EXTERNAL</div>
+          <div class="zone-header">
+            <span class="zone-icon" aria-hidden="true">🌐</span>
+            <span class="zone-name" id="zone-external-heading">External</span>
+            <span class="zone-count">5 components</span>
+          </div>
+
+          <div class="zone-body triple-col">
+
+            <!-- Anthropic API -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Anthropic API</span>
+                <span class="type-badge badge-external">External</span>
+              </div>
+              <p class="card-desc">Hosts the Claude model — every real-time iMessage interaction calls this API. Billed per token.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Type</span>
+                  <span class="tech-val">REST API</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Called by</span>
+                  <span class="tech-val">Claude session per message</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">Claude session requests</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">n/a (response only)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ProCare / Primrose -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">ProCare / Primrose</span>
+                <span class="type-badge badge-external">External</span>
+              </div>
+              <p class="card-desc">AJ's daycare sends three email types to zazunyche@gmail.com: daily ProCare summaries (for interest profile), Office Chat announcements (board tasks), and monthly newsletters (calendar events).</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Daily</span>
+                  <span class="tech-val">ProCare "Daily summary MM/DD/YYYY"</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Announce</span>
+                  <span class="tech-val">"Office Chat from Primrose"</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Newsletter</span>
+                  <span class="tech-val">monthly PDF/HTML</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">n/a (inbound only)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">zazunyche@gmail.com</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Apple iCloud -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Apple iCloud</span>
+                <span class="type-badge badge-external">External</span>
+              </div>
+              <p class="card-desc">Syncs the "Family" calendar to both parents' iPhones automatically after Zazu writes events via Calendar.app.</p>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">Calendar.app (Zazu writes)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">both parents' iPhones</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Finance Data Sources -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Finance Data Sources</span>
+                <span class="type-badge badge-external">External</span>
+              </div>
+              <p class="card-desc">Bank and investment APIs that feed the finance analytics pipeline — transactions pulled into SQLite for categorization and insight generation.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Pipeline</span>
+                  <span class="tech-val">finance/build_db.py</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Output</span>
+                  <span class="tech-val">SQLite → analytics/outputs/</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">bank/investment APIs</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">SQLite database</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tailscale -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Tailscale</span>
+                <span class="type-badge badge-external">External</span>
+              </div>
+              <p class="card-desc">VPN mesh that makes the Board Web App reachable on family devices without port-forwarding or exposing the server to the public internet.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Board IP</span>
+                  <span class="tech-val">100.90.94.15:3000</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">n/a</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Writes to</span>
+                  <span class="dep-vals">n/a (network layer)</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /zone-body -->
+        </section>
+
+
+        <!-- ================================================
+             ZONE 6: SYSTEM HEALTH (reuses AI zone colors)
+             ================================================ -->
+        <section class="zone-section zone-health" id="health" aria-labelledby="zone-health-heading">
+          <div class="zone-watermark" aria-hidden="true">SYSTEM HEALTH</div>
+          <div class="zone-header">
+            <span class="zone-icon" aria-hidden="true">✅</span>
+            <span class="zone-name" id="zone-health-heading">System Health</span>
+            <span class="zone-count">2 components</span>
+          </div>
+
+          <div class="zone-body">
+
+            <!-- Test Suite -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Test Suite</span>
+                <span class="type-badge badge-ai">AI</span>
+              </div>
+              <p class="card-desc">11 automated tests that validate board-data.json schema integrity — stageHistory, cycle-time logic, dedup detection, and brief composition — run nightly and gating git commits.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Runner</span>
+                  <span class="tech-val">scripts/run-tests.sh</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Tests</span>
+                  <span class="tech-val">11</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Triggered by</span>
+                  <span class="tech-val">midnight-commit.sh</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Gate</span>
+                  <span class="tech-val">blocks git commit on failure</span>
+                </div>
+              </div>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Coverage</span>
+                  <span class="dep-vals">stageHistory integrity, cycle-time logic, dedup detection, brief composition</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nightly Commit -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">Nightly Commit</span>
+                <span class="type-badge badge-automation">Automation</span>
+              </div>
+              <p class="card-desc">Runs nightly at midnight — executes tests, commits the board snapshot to git on pass, then generates an HTML archive via generate-snapshot.js.</p>
+              <span class="card-tech-label">Technical Details</span>
+              <div class="card-tech-rows">
+                <div class="card-tech-row">
+                  <span class="tech-key">Script</span>
+                  <span class="tech-val">midnight-commit.sh</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Schedule</span>
+                  <span class="tech-val">midnight daily</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Snapshot</span>
+                  <span class="tech-val">generate-snapshot.js → snapshots/</span>
+                </div>
+                <div class="card-tech-row">
+                  <span class="tech-key">Gate</span>
+                  <span class="tech-val">won't commit if tests fail</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /zone-body -->
+        </section>
+
+
+        <!-- ================================================
+             TECHNICAL NOTES
+             ================================================ -->
+        <section class="tech-notes-section" aria-labelledby="tech-notes-heading">
+          <h2 class="tech-notes-heading" id="tech-notes-heading">Technical Notes</h2>
+          <div class="tech-notes-grid">
+
+            <!-- 1. Task Data Model -->
+            <div class="callout callout-data" aria-labelledby="note-schema-heading">
+              <div class="callout-title" id="note-schema-heading">Task Data Model</div>
+              <div class="callout-body">
+                The full schema for every task record in <code>board-data.json</code>.
+                <pre class="schema-block">{
+  "id": "task-uuid",
+  "title": "Task title",
+  "owner": "Dad | Mom | Both",
+  "stage": "idea | research | active | assigned | done",
+  "priority": "high | medium | low",
+  "dueDate": "2026-06-15",
+  "notes": "Human-readable notes",
+  "zazuNotes": "Zazu's internal notes",
+  "source": "imessage | email | manual",
+  "stageHistory": [{"stage": "idea", "enteredAt": "..."}],
+  "history": [{"action": "created", "at": "..."}],
+  "briefCount": 3,
+  "snoozedUntil": null,
+  "pendingReminders": []
+}</pre>
+              </div>
+            </div>
+
+            <!-- 2. Atomic Writes -->
+            <div class="callout callout-automation" aria-labelledby="note-atomic-heading">
+              <div class="callout-title" id="note-atomic-heading">Atomic Writes</div>
+              <div class="callout-body">
+                <code>board-data.json</code> is never written directly. Every write goes through a tmp→rename pattern: the new JSON is written to a temp file, then atomically renamed over the target. This ensures the board is never in a half-written state if a process dies mid-write.
+              </div>
+            </div>
+
+            <!-- 3. Memory Persistence -->
+            <div class="callout callout-ai" aria-labelledby="note-memory-heading">
+              <div class="callout-title" id="note-memory-heading">Memory Persistence</div>
+              <div class="callout-body">
+                Claude has no built-in memory across sessions. The <code>memory/*.md</code> files are a manual workaround: Claude writes important decisions, rules, and context to named markdown files during a session. On the next session start, the system prompt instructs Claude to read <code>MEMORY.md</code> (the index) and load the relevant files. This is fragile — it depends on Claude reading the right files — but it works in practice for standing rules.
+              </div>
+            </div>
+
+            <!-- 4. Standing Rules -->
+            <div class="callout callout-family" aria-labelledby="note-rules-heading">
+              <div class="callout-title" id="note-rules-heading">Standing Rules</div>
+              <div class="callout-body">
+                Two rules that override model judgment: (1) Calendar events always go to Apple Calendar via <code>osascript</code> — never Google Calendar, regardless of what the user asks. (2) Outbound email always uses <code>send-email.js</code> — never Gmail drafts or the Gmail API directly. These rules exist in memory files and are reinforced in the system prompt.
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main><!-- /main-content -->
+    </div><!-- /layout -->
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
+      Nyche Family System · Designed &amp; built by Nana Essilfie-Conduah · 2026
+    </footer>
+
+  </div><!-- /page-wrapper -->
+
+  <script>
+    /* =====================================================
+       SIDEBAR ACTIVE STATE — IntersectionObserver
+       Highlights the sidebar link for the zone currently
+       most visible in the viewport. One orchestrated
+       interactive moment, no library required.
+       ===================================================== */
+    (function () {
+      var sections = [
+        { id: 'interfaces', navId: 'nav-interfaces' },
+        { id: 'ai-core',    navId: 'nav-ai-core' },
+        { id: 'data',       navId: 'nav-data' },
+        { id: 'automation', navId: 'nav-automation' },
+        { id: 'external',   navId: 'nav-external' },
+        { id: 'health',     navId: 'nav-health' }
+      ];
+
+      var navLinks = {};
+      sections.forEach(function (s) {
+        var el = document.getElementById(s.navId);
+        if (el) navLinks[s.id] = el;
+      });
+
+      function setActive(id) {
+        sections.forEach(function (s) {
+          var link = navLinks[s.id];
+          if (!link) return;
+          if (s.id === id) {
+            link.classList.add('sidebar-active');
+          } else {
+            link.classList.remove('sidebar-active');
+          }
+        });
+      }
+
+      // Track which sections are currently intersecting
+      var visible = {};
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          visible[entry.target.id] = entry.intersectionRatio;
+        });
+
+        // Pick the section with the most visible area
+        var best = null;
+        var bestRatio = -1;
+        sections.forEach(function (s) {
+          var r = visible[s.id] || 0;
+          if (r > bestRatio) {
+            bestRatio = r;
+            best = s.id;
+          }
+        });
+
+        if (best) setActive(best);
+      }, {
+        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1.0],
+        rootMargin: '-52px 0px 0px 0px'  // account for sticky nav height
+      });
+
+      sections.forEach(function (s) {
+        var el = document.getElementById(s.id);
+        if (el) observer.observe(el);
+      });
+
+      // Set initial active state based on scroll position
+      setActive('interfaces');
+    }());
+  </script>
+
+</body>
+</html>

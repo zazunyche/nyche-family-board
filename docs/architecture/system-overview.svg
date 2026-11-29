@@ -1,0 +1,438 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <!-- Arrow markers -->
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4a9eca"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6240a8"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#357a57"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c26b18"/>
+    </marker>
+    <!-- Reverse arrows for bidirectional -->
+    <marker id="arrow-blue-rev" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+      <polygon points="10 0, 0 3.5, 10 7" fill="#4a9eca"/>
+    </marker>
+    <marker id="arrow-purple-rev" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+      <polygon points="10 0, 0 3.5, 10 7" fill="#6240a8"/>
+    </marker>
+    <marker id="arrow-green-rev" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+      <polygon points="10 0, 0 3.5, 10 7" fill="#357a57"/>
+    </marker>
+    <!-- Drop shadow filter -->
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#00000018"/>
+    </filter>
+    <filter id="shadow-sm" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#00000012"/>
+    </filter>
+  </defs>
+
+  <!-- Page background -->
+  <rect width="1400" height="860" fill="#f8fafc"/>
+
+  <!-- ═══════════════════════════════════════════════════
+       TITLE BAR
+  ═══════════════════════════════════════════════════ -->
+  <rect x="0" y="0" width="1400" height="66" fill="#1a202c"/>
+  <text x="700" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff" letter-spacing="1">NYCHE FAMILY SYSTEM — Architecture Overview</text>
+  <text x="700" y="50" text-anchor="middle" font-size="12" fill="#94a3b8">Private, Local-First AI Family Assistant · June 2026 · Atlanta, GA</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       ZONE 1: FAMILY (x:20–180, y:80–520)
+  ═══════════════════════════════════════════════════ -->
+  <g id="zone-family">
+    <rect x="20" y="80" width="175" height="445" rx="8" fill="#fdf2ee" stroke="#c0603a" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <!-- Zone label -->
+    <rect x="52" y="73" width="110" height="20" rx="4" fill="#c0603a"/>
+    <text x="107" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">FAMILY</text>
+
+    <!-- Dad box -->
+    <rect x="35" y="102" width="145" height="88" rx="6" fill="#ffffff" stroke="#c0603a" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="107" y="123" text-anchor="middle" font-size="20">📱</text>
+    <text x="107" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">Dad</text>
+    <text x="107" y="161" text-anchor="middle" font-size="10" fill="#718096">iMessage</text>
+    <text x="107" y="176" text-anchor="middle" font-size="9" fill="#c0603a">+1 617 335 3840</text>
+
+    <!-- Mom box -->
+    <rect x="35" y="207" width="145" height="88" rx="6" fill="#ffffff" stroke="#c0603a" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="107" y="228" text-anchor="middle" font-size="20">📱</text>
+    <text x="107" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">Mom</text>
+    <text x="107" y="266" text-anchor="middle" font-size="10" fill="#718096">iMessage</text>
+    <text x="107" y="281" text-anchor="middle" font-size="9" fill="#c0603a">+1 617 543 8839</text>
+
+    <!-- AJ box -->
+    <rect x="35" y="312" width="145" height="88" rx="6" fill="#ffffff" stroke="#c0603a" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="107" y="333" text-anchor="middle" font-size="20">👶</text>
+    <text x="107" y="355" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">AJ</text>
+    <text x="107" y="371" text-anchor="middle" font-size="10" fill="#718096">Primrose Daycare</text>
+    <text x="107" y="386" text-anchor="middle" font-size="9" fill="#c0603a">Atlanta, GA</text>
+
+    <!-- Family note -->
+    <text x="107" y="430" text-anchor="middle" font-size="9" fill="#718096">Family of 3</text>
+    <text x="107" y="444" text-anchor="middle" font-size="9" fill="#718096">Started June 6, 2026</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════
+       ZONE 2: INTERFACES (x:205–420, y:80–520)
+  ═══════════════════════════════════════════════════ -->
+  <g id="zone-interfaces">
+    <rect x="205" y="80" width="225" height="445" rx="8" fill="#eef5fc" stroke="#2b7bbd" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <!-- Zone label -->
+    <rect x="251" y="73" width="130" height="20" rx="4" fill="#2b7bbd"/>
+    <text x="316" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">INTERFACES</text>
+
+    <!-- iMessage Channel box -->
+    <rect x="220" y="102" width="195" height="100" rx="6" fill="#ffffff" stroke="#2b7bbd" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="220" y="102" width="195" height="22" rx="6" fill="#2b7bbd"/>
+    <rect x="220" y="116" width="195" height="8" rx="0" fill="#2b7bbd"/>
+    <text x="317" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">iMessage Channel</text>
+    <text x="317" y="143" text-anchor="middle" font-size="20">💬</text>
+    <text x="317" y="167" text-anchor="middle" font-size="10" fill="#718096">MCP plugin:imessage</text>
+    <text x="317" y="182" text-anchor="middle" font-size="9" fill="#1a5a8c">Messages.app · persistent</text>
+
+    <!-- Board Web App box -->
+    <rect x="220" y="218" width="195" height="100" rx="6" fill="#ffffff" stroke="#2b7bbd" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="220" y="218" width="195" height="22" rx="6" fill="#2b7bbd"/>
+    <rect x="220" y="232" width="195" height="8" rx="0" fill="#2b7bbd"/>
+    <text x="317" y="234" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Board Web App</text>
+    <text x="317" y="259" text-anchor="middle" font-size="20">🖥️</text>
+    <text x="317" y="283" text-anchor="middle" font-size="10" fill="#718096">server.js · Node.js · port 3000</text>
+    <text x="317" y="298" text-anchor="middle" font-size="9" fill="#1a5a8c">Tailscale 100.90.94.15:3000</text>
+
+    <!-- Gmail IMAP box -->
+    <rect x="220" y="334" width="195" height="100" rx="6" fill="#ffffff" stroke="#2b7bbd" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="220" y="334" width="195" height="22" rx="6" fill="#2b7bbd"/>
+    <rect x="220" y="348" width="195" height="8" rx="0" fill="#2b7bbd"/>
+    <text x="317" y="350" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Gmail IMAP</text>
+    <text x="317" y="375" text-anchor="middle" font-size="20">📧</text>
+    <text x="317" y="399" text-anchor="middle" font-size="10" fill="#718096">zazunyche@gmail.com</text>
+    <text x="317" y="414" text-anchor="middle" font-size="9" fill="#1a5a8c">email scanner · action items</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════
+       ZONE 3: ZAZU AI CORE (x:440–810, y:80–520)
+  ═══════════════════════════════════════════════════ -->
+  <g id="zone-zazu">
+    <rect x="440" y="80" width="380" height="445" rx="8" fill="#f3f0fa" stroke="#6240a8" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <!-- Zone label -->
+    <rect x="521" y="73" width="150" height="20" rx="4" fill="#6240a8"/>
+    <text x="596" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">ZAZU AI CORE</text>
+
+    <!-- Claude LLM — main prominent box -->
+    <rect x="488" y="100" width="285" height="130" rx="8" fill="#ffffff" stroke="#6240a8" stroke-width="2" filter="url(#shadow)"/>
+    <rect x="488" y="100" width="285" height="30" rx="8" fill="#6240a8"/>
+    <rect x="488" y="120" width="285" height="10" rx="0" fill="#6240a8"/>
+    <text x="630" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" letter-spacing="0.5">Claude LLM</text>
+    <text x="630" y="155" text-anchor="middle" font-size="28">🤖</text>
+    <text x="630" y="187" text-anchor="middle" font-size="11" font-weight="600" fill="#4a2d8c">Anthropic Sonnet API</text>
+    <text x="630" y="204" text-anchor="middle" font-size="10" fill="#718096">run-imessage-channel.sh · tmux · 24/7</text>
+
+    <!-- Board Tools box -->
+    <rect x="455" y="250" width="168" height="90" rx="6" fill="#ffffff" stroke="#6240a8" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="539" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#4a2d8c">Board Tools (11)</text>
+    <text x="539" y="286" text-anchor="middle" font-size="9" fill="#718096">add · read · update · move</text>
+    <text x="539" y="300" text-anchor="middle" font-size="9" fill="#718096">compose-brief · zazu-context</text>
+    <text x="539" y="314" text-anchor="middle" font-size="9" fill="#718096">search · archive · remind</text>
+    <text x="539" y="328" text-anchor="middle" font-size="9" fill="#718096">+ more CLI tools</text>
+
+    <!-- osascript / Calendar box -->
+    <rect x="637" y="250" width="168" height="90" rx="6" fill="#ffffff" stroke="#6240a8" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="721" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#4a2d8c">osascript / Calendar</text>
+    <text x="721" y="286" text-anchor="middle" font-size="9" fill="#718096">write events to iCloud</text>
+    <text x="721" y="300" text-anchor="middle" font-size="9" fill="#718096">'Family' shared calendar</text>
+    <text x="721" y="314" text-anchor="middle" font-size="9" fill="#718096">AppleScript bridge</text>
+
+    <!-- Memory Layer box -->
+    <rect x="455" y="358" width="168" height="80" rx="6" fill="#ffffff" stroke="#6240a8" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="539" y="378" text-anchor="middle" font-size="11" font-weight="700" fill="#4a2d8c">Memory Layer</text>
+    <text x="539" y="394" text-anchor="middle" font-size="9" fill="#718096">~/.claude/memory/*.md</text>
+    <text x="539" y="408" text-anchor="middle" font-size="9" fill="#718096">persistent context across</text>
+    <text x="539" y="422" text-anchor="middle" font-size="9" fill="#718096">sessions</text>
+
+    <!-- Hermes Bridge box -->
+    <rect x="637" y="358" width="168" height="80" rx="6" fill="#ffffff" stroke="#6240a8" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="721" y="378" text-anchor="middle" font-size="11" font-weight="700" fill="#4a2d8c">Hermes Bridge</text>
+    <text x="721" y="394" text-anchor="middle" font-size="9" fill="#718096">hermes-bridge.js</text>
+    <text x="721" y="408" text-anchor="middle" font-size="9" fill="#718096">Ollama · qwen3:4b</text>
+    <text x="721" y="422" text-anchor="middle" font-size="9" fill="#718096">deterministic local tasks</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════
+       ZONE 4: DATA STORES (x:830–1055, y:80–520)
+  ═══════════════════════════════════════════════════ -->
+  <g id="zone-data">
+    <rect x="830" y="80" width="225" height="445" rx="8" fill="#eef7f2" stroke="#357a57" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <!-- Zone label -->
+    <rect x="878" y="73" width="130" height="20" rx="4" fill="#357a57"/>
+    <text x="943" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">DATA STORES</text>
+
+    <!-- board-data.json -->
+    <rect x="845" y="102" width="195" height="90" rx="6" fill="#ffffff" stroke="#357a57" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="845" y="102" width="195" height="22" rx="6" fill="#357a57"/>
+    <rect x="845" y="116" width="195" height="8" rx="0" fill="#357a57"/>
+    <text x="942" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">board-data.json</text>
+    <text x="942" y="145" text-anchor="middle" font-size="20">📋</text>
+    <text x="942" y="168" text-anchor="middle" font-size="10" fill="#718096">203 KB · tasks · history</text>
+    <text x="942" y="182" text-anchor="middle" font-size="9" fill="#1a5b3c">atomic reads/writes</text>
+
+    <!-- Apple Calendar -->
+    <rect x="845" y="207" width="195" height="90" rx="6" fill="#ffffff" stroke="#357a57" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="845" y="207" width="195" height="22" rx="6" fill="#357a57"/>
+    <rect x="845" y="221" width="195" height="8" rx="0" fill="#357a57"/>
+    <text x="942" y="223" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Apple Calendar</text>
+    <text x="942" y="250" text-anchor="middle" font-size="20">📅</text>
+    <text x="942" y="273" text-anchor="middle" font-size="10" fill="#718096">iCloud · 'Family' shared</text>
+    <text x="942" y="287" text-anchor="middle" font-size="9" fill="#1a5b3c">syncs to both phones</text>
+
+    <!-- preferences.json -->
+    <rect x="845" y="312" width="195" height="80" rx="6" fill="#ffffff" stroke="#357a57" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="942" y="335" text-anchor="middle" font-size="11" font-weight="700" fill="#1a5b3c">preferences.json</text>
+    <text x="942" y="353" text-anchor="middle" font-size="9" fill="#718096">family settings</text>
+    <text x="942" y="367" text-anchor="middle" font-size="9" fill="#718096">notification prefs</text>
+    <text x="942" y="381" text-anchor="middle" font-size="9" fill="#718096">user config</text>
+
+    <!-- AJ Interests Profile -->
+    <rect x="845" y="406" width="195" height="80" rx="6" fill="#ffffff" stroke="#357a57" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="942" y="429" text-anchor="middle" font-size="11" font-weight="700" fill="#1a5b3c">AJ Interests Profile</text>
+    <text x="942" y="447" text-anchor="middle" font-size="9" fill="#718096">aj-interests-profile.md</text>
+    <text x="942" y="461" text-anchor="middle" font-size="9" fill="#718096">weekly learning digest</text>
+    <text x="942" y="475" text-anchor="middle" font-size="9" fill="#718096">source data</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════
+       ZONE 5: EXTERNAL (x:1070–1380, y:80–520)
+  ═══════════════════════════════════════════════════ -->
+  <g id="zone-external">
+    <rect x="1065" y="80" width="315" height="445" rx="8" fill="#f4f5f7" stroke="#6b7a90" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <!-- Zone label -->
+    <rect x="1138" y="73" width="168" height="20" rx="4" fill="#6b7a90"/>
+    <text x="1222" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">EXTERNAL SERVICES</text>
+
+    <!-- Anthropic API -->
+    <rect x="1082" y="102" width="280" height="90" rx="6" fill="#ffffff" stroke="#6b7a90" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="1082" y="102" width="280" height="22" rx="6" fill="#6b7a90"/>
+    <rect x="1082" y="116" width="280" height="8" rx="0" fill="#6b7a90"/>
+    <text x="1222" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Anthropic API</text>
+    <text x="1222" y="145" text-anchor="middle" font-size="20">🧠</text>
+    <text x="1222" y="168" text-anchor="middle" font-size="10" fill="#718096">Claude model host</text>
+    <text x="1222" y="182" text-anchor="middle" font-size="9" fill="#4a5568">api.anthropic.com</text>
+
+    <!-- ProCare / Primrose -->
+    <rect x="1082" y="207" width="280" height="90" rx="6" fill="#ffffff" stroke="#6b7a90" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="1082" y="207" width="280" height="22" rx="6" fill="#6b7a90"/>
+    <rect x="1082" y="221" width="280" height="8" rx="0" fill="#6b7a90"/>
+    <text x="1222" y="223" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">ProCare / Primrose</text>
+    <text x="1222" y="250" text-anchor="middle" font-size="20">🏫</text>
+    <text x="1222" y="273" text-anchor="middle" font-size="10" fill="#718096">AJ's daycare · daily emails</text>
+    <text x="1222" y="287" text-anchor="middle" font-size="9" fill="#4a5568">summaries + newsletters</text>
+
+    <!-- Apple iCloud -->
+    <rect x="1082" y="312" width="280" height="80" rx="6" fill="#ffffff" stroke="#6b7a90" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="1222" y="336" text-anchor="middle" font-size="11" font-weight="700" fill="#4a5568">Apple iCloud</text>
+    <text x="1222" y="354" text-anchor="middle" font-size="9" fill="#718096">calendar sync to both phones</text>
+    <text x="1222" y="368" text-anchor="middle" font-size="9" fill="#718096">Dad + Mom devices</text>
+    <text x="1222" y="382" text-anchor="middle" font-size="9" fill="#4a5568">☁️ icloud.com</text>
+
+    <!-- Finance APIs -->
+    <rect x="1082" y="406" width="280" height="80" rx="6" fill="#ffffff" stroke="#6b7a90" stroke-width="1" filter="url(#shadow-sm)"/>
+    <text x="1222" y="429" text-anchor="middle" font-size="11" font-weight="700" fill="#4a5568">Finance APIs</text>
+    <text x="1222" y="447" text-anchor="middle" font-size="9" fill="#718096">bank + investment data</text>
+    <text x="1222" y="461" text-anchor="middle" font-size="9" fill="#718096">6-phase Python pipeline</text>
+    <text x="1222" y="475" text-anchor="middle" font-size="9" fill="#4a5568">SQLite → JSON analytics</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════
+       ZONE 6: AUTOMATION LAYER (x:20–1380, y:555–745)
+  ═══════════════════════════════════════════════════ -->
+  <g id="zone-automation">
+    <rect x="20" y="550" width="1360" height="200" rx="8" fill="#fef5ec" stroke="#c26b18" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <!-- Zone label -->
+    <rect x="490" y="543" width="420" height="20" rx="4" fill="#c26b18"/>
+    <text x="700" y="556" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">AUTOMATION LAYER — macOS launchd</text>
+
+    <!-- board-briefing -->
+    <rect x="35" y="570" width="192" height="165" rx="6" fill="#ffffff" stroke="#c26b18" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="35" y="570" width="192" height="22" rx="6" fill="#c26b18"/>
+    <rect x="35" y="584" width="192" height="8" rx="0" fill="#c26b18"/>
+    <text x="131" y="586" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">board-briefing</text>
+    <text x="131" y="610" text-anchor="middle" font-size="22">📋</text>
+    <text x="131" y="636" text-anchor="middle" font-size="10" font-weight="600" fill="#8c4a10">daily 7:00 AM</text>
+    <text x="131" y="652" text-anchor="middle" font-size="9" fill="#718096">compose-brief.js</text>
+    <text x="131" y="666" text-anchor="middle" font-size="9" fill="#718096">numbered task list</text>
+    <text x="131" y="680" text-anchor="middle" font-size="9" fill="#718096">→ iMessage Dad &amp; Mom</text>
+    <text x="131" y="698" text-anchor="middle" font-size="9" fill="#718096">reply: "2 done" →</text>
+    <text x="131" y="712" text-anchor="middle" font-size="9" fill="#718096">board updated</text>
+
+    <!-- gmail-scan -->
+    <rect x="243" y="570" width="192" height="165" rx="6" fill="#ffffff" stroke="#c26b18" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="243" y="570" width="192" height="22" rx="6" fill="#c26b18"/>
+    <rect x="243" y="584" width="192" height="8" rx="0" fill="#c26b18"/>
+    <text x="339" y="586" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">gmail-scan</text>
+    <text x="339" y="610" text-anchor="middle" font-size="22">📧</text>
+    <text x="339" y="636" text-anchor="middle" font-size="10" font-weight="600" fill="#8c4a10">every 2 hours</text>
+    <text x="339" y="652" text-anchor="middle" font-size="9" fill="#718096">email-scan.py</text>
+    <text x="339" y="666" text-anchor="middle" font-size="9" fill="#718096">extract action items</text>
+    <text x="339" y="680" text-anchor="middle" font-size="9" fill="#718096">→ board tasks created</text>
+    <text x="339" y="698" text-anchor="middle" font-size="9" fill="#718096">ProCare · bills</text>
+    <text x="339" y="712" text-anchor="middle" font-size="9" fill="#718096">contractors · HOA</text>
+
+    <!-- newsletter-scan -->
+    <rect x="451" y="570" width="192" height="165" rx="6" fill="#ffffff" stroke="#c26b18" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="451" y="570" width="192" height="22" rx="6" fill="#c26b18"/>
+    <rect x="451" y="584" width="192" height="8" rx="0" fill="#c26b18"/>
+    <text x="547" y="586" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">newsletter-scan</text>
+    <text x="547" y="610" text-anchor="middle" font-size="22">📰</text>
+    <text x="547" y="636" text-anchor="middle" font-size="10" font-weight="600" fill="#8c4a10">daily 9:00 AM</text>
+    <text x="547" y="652" text-anchor="middle" font-size="9" fill="#718096">newsletter-scan.py</text>
+    <text x="547" y="666" text-anchor="middle" font-size="9" fill="#718096">Primrose events</text>
+    <text x="547" y="680" text-anchor="middle" font-size="9" fill="#718096">→ Apple Calendar</text>
+    <text x="547" y="698" text-anchor="middle" font-size="9" fill="#718096">family events added</text>
+
+    <!-- aj-weekly -->
+    <rect x="659" y="570" width="192" height="165" rx="6" fill="#ffffff" stroke="#c26b18" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="659" y="570" width="192" height="22" rx="6" fill="#c26b18"/>
+    <rect x="659" y="584" width="192" height="8" rx="0" fill="#c26b18"/>
+    <text x="755" y="586" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">aj-weekly</text>
+    <text x="755" y="610" text-anchor="middle" font-size="22">👶</text>
+    <text x="755" y="636" text-anchor="middle" font-size="10" font-weight="600" fill="#8c4a10">Friday 9:00 PM</text>
+    <text x="755" y="652" text-anchor="middle" font-size="9" fill="#718096">aj-weekly.py</text>
+    <text x="755" y="666" text-anchor="middle" font-size="9" fill="#718096">AJ learning digest</text>
+    <text x="755" y="680" text-anchor="middle" font-size="9" fill="#718096">→ iMessage family</text>
+    <text x="755" y="698" text-anchor="middle" font-size="9" fill="#718096">interests profile</text>
+    <text x="755" y="712" text-anchor="middle" font-size="9" fill="#718096">week in review</text>
+
+    <!-- connectivity-watchdog -->
+    <rect x="867" y="570" width="192" height="165" rx="6" fill="#ffffff" stroke="#c26b18" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="867" y="570" width="192" height="22" rx="6" fill="#c26b18"/>
+    <rect x="867" y="584" width="192" height="8" rx="0" fill="#c26b18"/>
+    <text x="963" y="586" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">connectivity-watchdog</text>
+    <text x="963" y="610" text-anchor="middle" font-size="22">🔍</text>
+    <text x="963" y="636" text-anchor="middle" font-size="10" font-weight="600" fill="#8c4a10">every 15 minutes</text>
+    <text x="963" y="652" text-anchor="middle" font-size="9" fill="#718096">network health check</text>
+    <text x="963" y="666" text-anchor="middle" font-size="9" fill="#718096">API health check</text>
+    <text x="963" y="680" text-anchor="middle" font-size="9" fill="#718096">alert Dad on down/up</text>
+    <text x="963" y="698" text-anchor="middle" font-size="9" fill="#718096">transitions via iMessage</text>
+
+    <!-- deadman-heartbeat -->
+    <rect x="1075" y="570" width="192" height="165" rx="6" fill="#ffffff" stroke="#c26b18" stroke-width="1" filter="url(#shadow-sm)"/>
+    <rect x="1075" y="570" width="192" height="22" rx="6" fill="#c26b18"/>
+    <rect x="1075" y="584" width="192" height="8" rx="0" fill="#c26b18"/>
+    <text x="1171" y="586" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">deadman-heartbeat</text>
+    <text x="1171" y="610" text-anchor="middle" font-size="22">💓</text>
+    <text x="1171" y="636" text-anchor="middle" font-size="10" font-weight="600" fill="#8c4a10">daily 3:00 AM</text>
+    <text x="1171" y="652" text-anchor="middle" font-size="9" fill="#718096">liveness ping</text>
+    <text x="1171" y="666" text-anchor="middle" font-size="9" fill="#718096">system health</text>
+    <text x="1171" y="680" text-anchor="middle" font-size="9" fill="#718096">confirms Zazu is alive</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════
+       ARROWS / CONNECTIONS
+  ═══════════════════════════════════════════════════ -->
+
+  <!-- Dad → iMessage Channel (bidirectional, blue) -->
+  <line x1="180" y1="146" x2="220" y2="152" stroke="#4a9eca" stroke-width="1.8" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue-rev)"/>
+  <!-- Mom → iMessage Channel (bidirectional, blue) -->
+  <line x1="180" y1="251" x2="220" y2="252" stroke="#4a9eca" stroke-width="1.8" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue-rev)"/>
+
+  <!-- iMessage Channel ↔ Claude LLM (bidirectional, purple) -->
+  <line x1="415" y1="152" x2="488" y2="165" stroke="#6240a8" stroke-width="1.8" marker-end="url(#arrow-purple)" marker-start="url(#arrow-purple-rev)"/>
+
+  <!-- Gmail IMAP → Claude LLM -->
+  <line x1="415" y1="384" x2="488" y2="210" stroke="#4a9eca" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow-blue)"/>
+
+  <!-- Board Web App ↔ board-data.json (bidirectional, green) -->
+  <line x1="415" y1="268" x2="845" y2="175" stroke="#357a57" stroke-width="1.5" marker-end="url(#arrow-green)" marker-start="url(#arrow-green-rev)"/>
+
+  <!-- Claude LLM ↔ Board Tools -->
+  <line x1="596" y1="230" x2="596" y2="250" stroke="#6240a8" stroke-width="1.5" marker-end="url(#arrow-purple)" marker-start="url(#arrow-purple-rev)"/>
+
+  <!-- Board Tools ↔ board-data.json (bidirectional, green) -->
+  <line x1="623" y1="295" x2="845" y2="175" stroke="#357a57" stroke-width="1.5" marker-end="url(#arrow-green)" marker-start="url(#arrow-green-rev)"/>
+
+  <!-- Claude LLM → osascript (internal) -->
+  <line x1="721" y1="230" x2="721" y2="250" stroke="#6240a8" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+  <!-- osascript → Apple Calendar -->
+  <line x1="805" y1="295" x2="845" y2="270" stroke="#357a57" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Claude LLM → Memory Layer -->
+  <line x1="539" y1="295" x2="539" y2="358" stroke="#6240a8" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-purple)"/>
+
+  <!-- Claude LLM ↔ Hermes Bridge -->
+  <line x1="721" y1="295" x2="721" y2="358" stroke="#6240a8" stroke-width="1.5" marker-end="url(#arrow-purple)" marker-start="url(#arrow-purple-rev)"/>
+
+  <!-- Claude LLM → Anthropic API (dashed, external) -->
+  <line x1="773" y1="165" x2="1082" y2="147" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8,4" marker-end="url(#arrow-slate)"/>
+
+  <!-- ProCare → Gmail IMAP -->
+  <line x1="1082" y1="270" x2="415" y2="384" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow-slate)"/>
+
+  <!-- Apple Calendar → Apple iCloud -->
+  <line x1="1040" y1="270" x2="1082" y2="355" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <!-- board-data.json ↔ AJ Interests -->
+  <line x1="1040" y1="175" x2="1040" y2="406" stroke="#357a57" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Automation → board-data.json (gmail-scan writes) -->
+  <line x1="339" y1="550" x2="942" y2="492" stroke="#c26b18" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+
+  <!-- newsletter-scan → Apple Calendar -->
+  <line x1="547" y1="550" x2="942" y2="435" stroke="#c26b18" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+
+  <!-- board-briefing → iMessage Channel -->
+  <line x1="131" y1="550" x2="317" y2="440" stroke="#c26b18" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+
+  <!-- aj-weekly → iMessage Channel -->
+  <line x1="755" y1="550" x2="390" y2="440" stroke="#c26b18" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+
+  <!-- ═══════════════════════════════════════════════════
+       LEGEND
+  ═══════════════════════════════════════════════════ -->
+  <rect x="20" y="762" width="1360" height="82" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="40" y="782" font-size="10" font-weight="700" fill="#718096" letter-spacing="1">LEGEND</text>
+
+  <!-- Family -->
+  <rect x="100" y="770" width="14" height="14" rx="3" fill="#fdf2ee" stroke="#c0603a" stroke-width="1.5"/>
+  <text x="120" y="781" font-size="10" fill="#1a202c">Family</text>
+
+  <!-- Interfaces -->
+  <rect x="175" y="770" width="14" height="14" rx="3" fill="#eef5fc" stroke="#2b7bbd" stroke-width="1.5"/>
+  <text x="195" y="781" font-size="10" fill="#1a202c">Interfaces</text>
+
+  <!-- AI Core -->
+  <rect x="265" y="770" width="14" height="14" rx="3" fill="#f3f0fa" stroke="#6240a8" stroke-width="1.5"/>
+  <text x="285" y="781" font-size="10" fill="#1a202c">AI Core</text>
+
+  <!-- Data -->
+  <rect x="345" y="770" width="14" height="14" rx="3" fill="#eef7f2" stroke="#357a57" stroke-width="1.5"/>
+  <text x="365" y="781" font-size="10" fill="#1a202c">Data Stores</text>
+
+  <!-- External -->
+  <rect x="445" y="770" width="14" height="14" rx="3" fill="#f4f5f7" stroke="#6b7a90" stroke-width="1.5"/>
+  <text x="465" y="781" font-size="10" fill="#1a202c">External</text>
+
+  <!-- Automation -->
+  <rect x="527" y="770" width="14" height="14" rx="3" fill="#fef5ec" stroke="#c26b18" stroke-width="1.5"/>
+  <text x="547" y="781" font-size="10" fill="#1a202c">Automation</text>
+
+  <!-- Arrow types -->
+  <line x1="630" y1="777" x2="670" y2="777" stroke="#4a9eca" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="680" y="781" font-size="10" fill="#1a202c">Active data flow</text>
+
+  <line x1="790" y1="777" x2="830" y2="777" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-slate)"/>
+  <text x="840" y="781" font-size="10" fill="#1a202c">External / async flow</text>
+
+  <line x1="970" y1="777" x2="1010" y2="777" stroke="#c26b18" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+  <text x="1020" y="781" font-size="10" fill="#1a202c">Automation trigger</text>
+
+  <!-- Second row -->
+  <text x="100" y="808" font-size="10" fill="#718096">Claude runs 24/7 in tmux session via run-imessage-channel.sh · board-data.json is the single source of truth for all tasks · launchd agents are macOS-native schedulers</text>
+</svg>

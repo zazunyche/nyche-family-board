@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr-right" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4a9eca"/>
+    </marker>
+    <marker id="arr-right-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#357a57"/>
+    </marker>
+    <marker id="arr-right-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6240a8"/>
+    </marker>
+    <marker id="arr-right-slate" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6b7a90"/>
+    </marker>
+    <marker id="arr-right-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c26b18"/>
+    </marker>
+    <marker id="arr-down" markerWidth="7" markerHeight="10" refX="3.5" refY="9" orient="auto">
+      <polygon points="0 0, 7 0, 3.5 10" fill="#4a9eca"/>
+    </marker>
+    <marker id="arr-down-slate" markerWidth="7" markerHeight="10" refX="3.5" refY="9" orient="auto">
+      <polygon points="0 0, 7 0, 3.5 10" fill="#6b7a90"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="118%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000016"/>
+    </filter>
+    <filter id="shadow-sm" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#00000010"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="520" fill="#f8fafc"/>
+
+  <!-- Title bar -->
+  <rect x="0" y="0" width="1100" height="52" fill="#1a202c"/>
+  <text x="550" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" letter-spacing="0.5">Email Pipeline — Automated Email → Action Processing</text>
+  <text x="550" y="40" text-anchor="middle" font-size="11" fill="#94a3b8">zazunyche@gmail.com · gmail-scan (2h) · newsletter-scan (daily) · aj-weekly (Fri)</text>
+
+  <!-- ══════════════════════════════════════════════════
+       SWIMLANE HEADERS
+  ══════════════════════════════════════════════════ -->
+  <!-- Lane 1: Email Sources (x: 10–210) -->
+  <rect x="10" y="58" width="200" height="452" rx="6" fill="#f4f5f7" stroke="#6b7a90" stroke-width="1.2"/>
+  <rect x="10" y="58" width="200" height="26" rx="6" fill="#6b7a90"/>
+  <rect x="10" y="76" width="200" height="8" fill="#6b7a90"/>
+  <text x="110" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">EMAIL SOURCES</text>
+
+  <!-- Lane 2: Gmail Inbox (x: 218–420) -->
+  <rect x="218" y="58" width="200" height="452" rx="6" fill="#eef5fc" stroke="#2b7bbd" stroke-width="1.2"/>
+  <rect x="218" y="58" width="200" height="26" rx="6" fill="#2b7bbd"/>
+  <rect x="218" y="76" width="200" height="8" fill="#2b7bbd"/>
+  <text x="318" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">GMAIL INBOX</text>
+
+  <!-- Lane 3: Processors (x: 426–650) -->
+  <rect x="426" y="58" width="225" height="452" rx="6" fill="#f3f0fa" stroke="#6240a8" stroke-width="1.2"/>
+  <rect x="426" y="58" width="225" height="26" rx="6" fill="#6240a8"/>
+  <rect x="426" y="76" width="225" height="8" fill="#6240a8"/>
+  <text x="538" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">PROCESSORS</text>
+
+  <!-- Lane 4: Outputs (x: 659–900) -->
+  <rect x="659" y="58" width="225" height="452" rx="6" fill="#eef7f2" stroke="#357a57" stroke-width="1.2"/>
+  <rect x="659" y="58" width="225" height="26" rx="6" fill="#357a57"/>
+  <rect x="659" y="76" width="225" height="8" fill="#357a57"/>
+  <text x="771" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">OUTPUTS</text>
+
+  <!-- Lane 5: Family (x: 892–1090) -->
+  <rect x="892" y="58" width="198" height="452" rx="6" fill="#fdf2ee" stroke="#c0603a" stroke-width="1.2"/>
+  <rect x="892" y="58" width="198" height="26" rx="6" fill="#c0603a"/>
+  <rect x="892" y="76" width="198" height="8" fill="#c0603a"/>
+  <text x="991" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" letter-spacing="1">FAMILY / DEVICES</text>
+
+  <!-- ══════════════════════════════════════════════════
+       ROW 1: ProCare Daily Summary
+  ══════════════════════════════════════════════════ -->
+
+  <!-- ProCare / Primrose source -->
+  <rect x="20" y="98" width="178" height="68" rx="6" fill="#ffffff" stroke="#6b7a90" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="109" y="119" text-anchor="middle" font-size="20">🏫</text>
+  <text x="109" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="#4a5568">ProCare / Primrose</text>
+  <text x="109" y="155" text-anchor="middle" font-size="9" fill="#718096">AJ's daycare · daily emails</text>
+
+  <!-- Arrow right → Gmail -->
+  <line x1="198" y1="132" x2="228" y2="132" stroke="#6b7a90" stroke-width="1.5" marker-end="url(#arr-right-slate)"/>
+
+  <!-- Gmail inbox entry for ProCare -->
+  <rect x="230" y="98" width="178" height="68" rx="6" fill="#ffffff" stroke="#2b7bbd" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="319" y="118" text-anchor="middle" font-size="9" fill="#718096">Subject:</text>
+  <text x="319" y="132" text-anchor="middle" font-size="10" font-weight="600" fill="#1a5a8c">"Daily summary MM/DD"</text>
+  <text x="319" y="148" text-anchor="middle" font-size="9" fill="#718096">from ProCare system</text>
+  <text x="319" y="162" text-anchor="middle" font-size="9" fill="#718096">zazunyche@gmail.com</text>
+
+  <!-- Arrow right → aj-weekly.py processor -->
+  <line x1="408" y1="132" x2="436" y2="132" stroke="#6240a8" stroke-width="1.5" marker-end="url(#arr-right-purple)"/>
+
+  <!-- aj-weekly.py processor -->
+  <rect x="438" y="98" width="202" height="68" rx="6" fill="#ffffff" stroke="#6240a8" stroke-width="1" filter="url(#shadow-sm)"/>
+  <rect x="438" y="98" width="202" height="20" rx="6" fill="#6240a8"/>
+  <rect x="438" y="109" width="202" height="9" fill="#6240a8"/>
+  <text x="539" y="111" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">aj-weekly.py · Fri 9pm</text>
+  <text x="539" y="131" text-anchor="middle" font-size="9" fill="#718096">accumulates daily summaries</text>
+  <text x="539" y="145" text-anchor="middle" font-size="9" fill="#718096">builds interests profile</text>
+  <text x="539" y="159" text-anchor="middle" font-size="9" fill="#718096">generates weekly digest</text>
+
+  <!-- Arrow right → AJ interests + iMessage -->
+  <line x1="640" y1="118" x2="669" y2="118" stroke="#357a57" stroke-width="1.5" marker-end="url(#arr-right-green)"/>
+  <line x1="640" y1="145" x2="669" y2="145" stroke="#4a9eca" stroke-width="1.5" marker-end="url(#arr-right)"/>
+
+  <!-- AJ Interests Profile output -->
+  <rect x="671" y="98" width="202" height="45" rx="6" fill="#ffffff" stroke="#357a57" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="772" y="116" text-anchor="middle" font-size="10" font-weight="600" fill="#1a5b3c">AJ Interests Profile</text>
+  <text x="772" y="132" text-anchor="middle" font-size="9" fill="#718096">aj-interests-profile.md · updated</text>
+
+  <!-- Friday digest iMessage -->
+  <rect x="671" y="150" width="202" height="45" rx="6" fill="#ffffff" stroke="#2b7bbd" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="772" y="168" text-anchor="middle" font-size="10" font-weight="600" fill="#1a5a8c">Friday AJ Digest</text>
+  <text x="772" y="183" text-anchor="middle" font-size="9" fill="#718096">iMessage → Dad &amp; Mom</text>
+
+  <!-- Arrow to family -->
+  <line x1="873" y1="168" x2="902" y2="168" stroke="#c0603a" stroke-width="1.5" marker-end="url(#arr-right)"/>
+
+  <!-- Family receives digest -->
+  <rect x="904" y="150" width="174" height="45" rx="6" fill="#ffffff" stroke="#c0603a" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="991" y="168" text-anchor="middle" font-size="10" font-weight="600" fill="#c0603a">📱 AJ Weekly Update</text>
+  <text x="991" y="183" text-anchor="middle" font-size="9" fill="#718096">Dad &amp; Mom phones</text>
+
+  <!-- ══════════════════════════════════════════════════
+       ROW 2: Primrose Newsletter → Calendar
+  ══════════════════════════════════════════════════ -->
+
+  <!-- Primrose (newsletter source) -->
+  <rect x="20" y="204" width="178" height="58" rx="6" fill="#ffffff" stroke="#6b7a90" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="109" y="223" text-anchor="middle" font-size="10" font-weight="700" fill="#4a5568">Primrose Newsletter</text>
+  <text x="109" y="239" text-anchor="middle" font-size="9" fill="#718096">monthly · events + updates</text>
+  <text x="109" y="253" text-anchor="middle" font-size="9" fill="#6b7a90">office@primrose.com</text>
+
+  <!-- Arrow right → Gmail -->
+  <line x1="198" y1="233" x2="228" y2="233" stroke="#6b7a90" stroke-width="1.5" marker-end="url(#arr-right-slate)"/>
+
+  <!-- Gmail newsletter entry -->
+  <rect x="230" y="204" width="178" height="58" rx="6" fill="#ffffff" stroke="#2b7bbd" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="319" y="222" text-anchor="middle" font-size="9" fill="#718096">Subject:</text>
+  <text x="319" y="236" text-anchor="middle" font-size="10" font-weight="600" fill="#1a5a8c">"Primrose Newsletter"</text>
+  <text x="319" y="251" text-anchor="middle" font-size="9" fill="#718096">monthly HTML email</text>
+
+  <!-- Arrow right → newsletter-scan.py -->
+  <line x1="408" y1="233" x2="436" y2="233" stroke="#6240a8" stroke-width="1.5" marker-end="url(#arr-right-purple)"/>
+
+  <!-- newsletter-scan.py -->
+  <rect x="438" y="204" width="202" height="58" rx="6" fill="#ffffff" stroke="#6240a8" stroke-width="1" filter="url(#shadow-sm)"/>
+  <rect x="438" y="204" width="202" height="20" rx="6" fill="#6240a8"/>
+  <rect x="438" y="215" width="202" height="9" fill="#6240a8"/>
+  <text x="539" y="217" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">newsletter-scan.py · daily 9am</text>
+  <text x="539" y="236" text-anchor="middle" font-size="9" fill="#718096">parse Primrose HTML email</text>
+  <text x="539" y="250" text-anchor="middle" font-size="9" fill="#718096">extract events + dates</text>
+
+  <!-- Arrow right → Apple Calendar -->
+  <line x1="640" y1="233" x2="669" y2="233" stroke="#357a57" stroke-width="1.5" marker-end="url(#arr-right-green)"/>
+
+  <!-- Apple Calendar output -->
+  <rect x="671" y="204" width="202" height="58" rx="6" fill="#ffffff" stroke="#357a57" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="772" y="222" text-anchor="middle" font-size="10" font-weight="600" fill="#1a5b3c">📅 Apple Calendar</text>
+  <text x="772" y="238" text-anchor="middle" font-size="9" fill="#718096">'Family' shared calendar</text>
+  <text x="772" y="252" text-anchor="middle" font-size="9" fill="#718096">events added via osascript</text>
+
+  <!-- Arrow right → iCloud sync -->
+  <line x1="873" y1="233" x2="902" y2="233" stroke="#6b7a90" stroke-width="1.5" marker-end="url(#arr-right-slate)"/>
+
+  <!-- iCloud / family devices -->
+  <rect x="904" y="204" width="174" height="58" rx="6" fill="#ffffff" stroke="#c0603a" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="991" y="222" text-anchor="middle" font-size="10" font-weight="600" fill="#c0603a">☁️ iCloud Sync</text>
+  <text x="991" y="238" text-anchor="middle" font-size="9" fill="#718096">Dad &amp; Mom calendars</text>
+  <text x="991" y="252" text-anchor="middle" font-size="9" fill="#718096">updated automatically</text>
+
+  <!-- ══════════════════════════════════════════════════
+       ROW 3: Primrose Office Chat → Board Task
+  ══════════════════════════════════════════════════ -->
+
+  <!-- Primrose Office Chat source -->
+  <rect x="20" y="302" width="178" height="58" rx="6" fill="#ffffff" stroke="#6b7a90" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="109" y="321" text-anchor="middle" font-size="10" font-weight="700" fill="#4a5568">Primrose Office Chat</text>
+  <text x="109" y="337" text-anchor="middle" font-size="9" fill="#718096">admin updates · payments</text>
+  <text x="109" y="351" text-anchor="middle" font-size="9" fill="#6b7a90">action items embedded</text>
+
+  <!-- Arrow right → Gmail -->
+  <line x1="198" y1="331" x2="228" y2="331" stroke="#6b7a90" stroke-width="1.5" marker-end="url(#arr-right-slate)"/>
+
+  <!-- Gmail office chat entry -->
+  <rect x="230" y="302" width="178" height="58" rx="6" fill="#ffffff" stroke="#2b7bbd" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="319" y="320" text-anchor="middle" font-size="9" fill="#718096">Subject:</text>
+  <text x="319" y="334" text-anchor="middle" font-size="10" font-weight="600" fill="#1a5a8c">"Office Chat"</text>
+  <text x="319" y="348" text-anchor="middle" font-size="9" fill="#718096">from Primrose school</text>
+
+  <!-- Arrow right → gmail-scan.py -->
+  <line x1="408" y1="331" x2="436" y2="331" stroke="#6240a8" stroke-width="1.5" marker-end="url(#arr-right-purple)"/>
+
+  <!-- gmail-scan.py (handles office chat) -->
+  <rect x="438" y="302" width="202" height="58" rx="6" fill="#ffffff" stroke="#6240a8" stroke-width="1" filter="url(#shadow-sm)"/>
+  <rect x="438" y="302" width="202" height="20" rx="6" fill="#6240a8"/>
+  <rect x="438" y="313" width="202" height="9" fill="#6240a8"/>
+  <text x="539" y="315" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">email-scan.py · every 2h</text>
+  <text x="539" y="334" text-anchor="middle" font-size="9" fill="#718096">classify email type</text>
+  <text x="539" y="348" text-anchor="middle" font-size="9" fill="#718096">extract: action item found</text>
+
+  <!-- Arrow right → board task created -->
+  <line x1="640" y1="331" x2="669" y2="331" stroke="#357a57" stroke-width="1.5" marker-end="url(#arr-right-green)"/>
+
+  <!-- Board task output -->
+  <rect x="671" y="302" width="202" height="58" rx="6" fill="#ffffff" stroke="#357a57" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="772" y="320" text-anchor="middle" font-size="10" font-weight="600" fill="#1a5b3c">📋 Board Task Created</text>
+  <text x="772" y="336" text-anchor="middle" font-size="9" fill="#718096">board-data.json · new task</text>
+  <text x="772" y="350" text-anchor="middle" font-size="9" fill="#718096">status: pending</text>
+
+  <!-- Arrow to 7am brief -->
+  <line x1="873" y1="331" x2="902" y2="331" stroke="#c26b18" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-right-amber)"/>
+
+  <!-- 7am brief includes new task -->
+  <rect x="904" y="302" width="174" height="58" rx="6" fill="#ffffff" stroke="#c26b18" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="991" y="320" text-anchor="middle" font-size="10" font-weight="600" fill="#8c4a10">7am Brief</text>
+  <text x="991" y="336" text-anchor="middle" font-size="9" fill="#718096">new task appears in</text>
+  <text x="991" y="350" text-anchor="middle" font-size="9" fill="#718096">tomorrow's morning list</text>
+
+  <!-- ══════════════════════════════════════════════════
+       ROW 4: Household emails → Board tasks
+  ══════════════════════════════════════════════════ -->
+
+  <!-- Household sources -->
+  <rect x="20" y="400" width="178" height="90" rx="6" fill="#ffffff" stroke="#6b7a90" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="109" y="420" text-anchor="middle" font-size="10" font-weight="700" fill="#4a5568">Household Emails</text>
+  <text x="109" y="438" text-anchor="middle" font-size="9" fill="#718096">· Contractors</text>
+  <text x="109" y="452" text-anchor="middle" font-size="9" fill="#718096">· Bills &amp; invoices</text>
+  <text x="109" y="466" text-anchor="middle" font-size="9" fill="#718096">· HOA notices</text>
+  <text x="109" y="480" text-anchor="middle" font-size="9" fill="#6b7a90">various senders</text>
+
+  <!-- Arrow right → Gmail -->
+  <line x1="198" y1="445" x2="228" y2="445" stroke="#6b7a90" stroke-width="1.5" marker-end="url(#arr-right-slate)"/>
+
+  <!-- Gmail household emails entry -->
+  <rect x="230" y="400" width="178" height="90" rx="6" fill="#ffffff" stroke="#2b7bbd" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="319" y="420" text-anchor="middle" font-size="10" font-weight="600" fill="#1a5a8c">Mixed Emails</text>
+  <text x="319" y="436" text-anchor="middle" font-size="9" fill="#718096">various subjects</text>
+  <text x="319" y="450" text-anchor="middle" font-size="9" fill="#718096">filtered from inbox</text>
+  <text x="319" y="466" text-anchor="middle" font-size="9" fill="#718096">scanned every 2h</text>
+  <text x="319" y="482" text-anchor="middle" font-size="9" fill="#718096">zazunyche@gmail.com</text>
+
+  <!-- Arrow right → gmail-scan.py classifier -->
+  <line x1="408" y1="445" x2="436" y2="445" stroke="#6240a8" stroke-width="1.5" marker-end="url(#arr-right-purple)"/>
+
+  <!-- gmail-scan.py full classifier -->
+  <rect x="438" y="400" width="202" height="90" rx="6" fill="#ffffff" stroke="#6240a8" stroke-width="1" filter="url(#shadow-sm)"/>
+  <rect x="438" y="400" width="202" height="20" rx="6" fill="#6240a8"/>
+  <rect x="438" y="411" width="202" height="9" fill="#6240a8"/>
+  <text x="539" y="413" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Email Classifier (LLM)</text>
+  <text x="539" y="434" text-anchor="middle" font-size="9" fill="#718096">Claude reads email body</text>
+  <text x="539" y="448" text-anchor="middle" font-size="9" fill="#718096">classifies: bill / contractor /</text>
+  <text x="539" y="462" text-anchor="middle" font-size="9" fill="#718096">appointment / info-only</text>
+  <text x="539" y="476" text-anchor="middle" font-size="9" fill="#718096">extracts due dates + amounts</text>
+
+  <!-- Arrow right → board-data.json -->
+  <line x1="640" y1="445" x2="669" y2="445" stroke="#357a57" stroke-width="1.5" marker-end="url(#arr-right-green)"/>
+
+  <!-- board-data.json final output -->
+  <rect x="671" y="400" width="202" height="90" rx="6" fill="#ffffff" stroke="#357a57" stroke-width="1" filter="url(#shadow-sm)"/>
+  <rect x="671" y="400" width="202" height="20" rx="6" fill="#357a57"/>
+  <rect x="671" y="411" width="202" height="9" fill="#357a57"/>
+  <text x="772" y="413" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">board-data.json</text>
+  <text x="772" y="432" text-anchor="middle" font-size="9" fill="#718096">task: "Pay water bill"</text>
+  <text x="772" y="446" text-anchor="middle" font-size="9" fill="#718096">task: "Call contractor re: roof"</text>
+  <text x="772" y="460" text-anchor="middle" font-size="9" fill="#718096">priority + due date tagged</text>
+  <text x="772" y="474" text-anchor="middle" font-size="9" fill="#1a5b3c">atomic write · 203 KB store</text>
+
+  <!-- Arrow to family morning brief chain -->
+  <line x1="873" y1="445" x2="902" y2="445" stroke="#c26b18" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-right-amber)"/>
+
+  <!-- Morning brief chain (family) -->
+  <rect x="904" y="400" width="174" height="90" rx="6" fill="#ffffff" stroke="#c0603a" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="991" y="420" text-anchor="middle" font-size="10" font-weight="600" fill="#c0603a">📋 Morning Brief</text>
+  <text x="991" y="436" text-anchor="middle" font-size="9" fill="#718096">tasks appear at 7am</text>
+  <text x="991" y="450" text-anchor="middle" font-size="9" fill="#718096">Dad &amp; Mom review</text>
+  <text x="991" y="464" text-anchor="middle" font-size="9" fill="#718096">reply to complete</text>
+  <text x="991" y="480" text-anchor="middle" font-size="9" fill="#c0603a">"5 done" → updated</text>
+
+  <!-- ══════════════════════════════════════════════════
+       VERTICAL CONNECTORS SHOWING SHARED RESOURCES
+  ══════════════════════════════════════════════════ -->
+
+  <!-- Vertical line showing all Gmail flows through single inbox -->
+  <line x1="318" y1="156" x2="318" y2="200" stroke="#2b7bbd" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <line x1="318" y1="262" x2="318" y2="302" stroke="#2b7bbd" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <line x1="318" y1="360" x2="318" y2="400" stroke="#2b7bbd" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+  <!-- Vertical board-data connector -->
+  <line x1="772" y1="360" x2="772" y2="400" stroke="#357a57" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+  <!-- Label on shared inbox column -->
+  <rect x="246" y="490" width="143" height="18" rx="3" fill="#2b7bbd" opacity="0.15"/>
+  <text x="318" y="502" text-anchor="middle" font-size="8" fill="#1a5a8c" font-weight="600">single Gmail account</text>
+
+  <!-- Label on board-data column -->
+  <rect x="690" y="490" width="163" height="18" rx="3" fill="#357a57" opacity="0.15"/>
+  <text x="772" y="502" text-anchor="middle" font-size="8" fill="#1a5b3c" font-weight="600">single task store</text>
+</svg>

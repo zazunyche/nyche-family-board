@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow-down" markerWidth="10" markerHeight="7" refX="5" refY="7" orient="auto">
+      <polygon points="0 0, 10 0, 5 7" fill="#4a9eca"/>
+    </marker>
+    <marker id="arrow-right" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4a9eca"/>
+    </marker>
+    <marker id="arrow-purple-d" markerWidth="10" markerHeight="7" refX="5" refY="7" orient="auto">
+      <polygon points="0 0, 10 0, 5 7" fill="#6240a8"/>
+    </marker>
+    <marker id="arrow-purple-r" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6240a8"/>
+    </marker>
+    <marker id="arrow-green-d" markerWidth="10" markerHeight="7" refX="5" refY="7" orient="auto">
+      <polygon points="0 0, 10 0, 5 7" fill="#357a57"/>
+    </marker>
+    <marker id="arrow-green-r" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#357a57"/>
+    </marker>
+    <marker id="arrow-coral-r" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c0603a"/>
+    </marker>
+    <marker id="arrow-coral-d" markerWidth="10" markerHeight="7" refX="5" refY="7" orient="auto">
+      <polygon points="0 0, 10 0, 5 7" fill="#c0603a"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000018"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="480" fill="#f8fafc"/>
+
+  <!-- Title bar -->
+  <rect x="0" y="0" width="1000" height="52" fill="#1a202c"/>
+  <text x="500" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" letter-spacing="0.5">Daily Brief Flow — 7am Brief → Reply Resolution</text>
+  <text x="500" y="40" text-anchor="middle" font-size="11" fill="#94a3b8">board-briefing launchd agent · daily 7:00 AM · Dad &amp; Mom iMessage</text>
+
+  <!-- Swimlane backgrounds -->
+  <!-- Trigger lane -->
+  <rect x="10" y="58" width="145" height="412" rx="6" fill="#fef5ec" stroke="#c26b18" stroke-width="1" opacity="0.6"/>
+  <text x="82" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#8c4a10" letter-spacing="1">TRIGGER</text>
+
+  <!-- Process lane -->
+  <rect x="162" y="58" width="230" height="412" rx="6" fill="#f3f0fa" stroke="#6240a8" stroke-width="1" opacity="0.6"/>
+  <text x="277" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#4a2d8c" letter-spacing="1">PROCESS</text>
+
+  <!-- Data lane -->
+  <rect x="400" y="58" width="175" height="412" rx="6" fill="#eef7f2" stroke="#357a57" stroke-width="1" opacity="0.6"/>
+  <text x="487" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#1a5b3c" letter-spacing="1">DATA</text>
+
+  <!-- Output lane -->
+  <rect x="582" y="58" width="230" height="412" rx="6" fill="#eef5fc" stroke="#2b7bbd" stroke-width="1" opacity="0.6"/>
+  <text x="697" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#1a5a8c" letter-spacing="1">OUTPUT</text>
+
+  <!-- Family lane -->
+  <rect x="820" y="58" width="170" height="412" rx="6" fill="#fdf2ee" stroke="#c0603a" stroke-width="1" opacity="0.6"/>
+  <text x="905" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#c0603a" letter-spacing="1">FAMILY</text>
+
+  <!-- ══════════════════════════════════════
+       ROW 1: Trigger → compose-brief → reads data → renders
+  ══════════════════════════════════════ -->
+
+  <!-- 7:00 AM Trigger -->
+  <rect x="22" y="88" width="122" height="70" rx="8" fill="#ffffff" stroke="#c26b18" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="22" y="88" width="122" height="24" rx="8" fill="#c26b18"/>
+  <rect x="22" y="103" width="122" height="9" fill="#c26b18"/>
+  <text x="83" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">⏰ 7:00 AM</text>
+  <text x="83" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#8c4a10">launchd fires</text>
+  <text x="83" y="140" text-anchor="middle" font-size="9" fill="#718096">board-briefing agent</text>
+
+  <!-- Arrow right to compose-brief -->
+  <line x1="144" y1="123" x2="172" y2="123" stroke="#4a9eca" stroke-width="1.8" marker-end="url(#arrow-right)"/>
+
+  <!-- compose-brief.js -->
+  <rect x="174" y="88" width="204" height="70" rx="8" fill="#ffffff" stroke="#6240a8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="174" y="88" width="204" height="24" rx="8" fill="#6240a8"/>
+  <rect x="174" y="103" width="204" height="9" fill="#6240a8"/>
+  <text x="276" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">compose-brief.js</text>
+  <text x="276" y="124" text-anchor="middle" font-size="10" fill="#718096">reads board-data.json</text>
+  <text x="276" y="140" text-anchor="middle" font-size="9" fill="#718096">filters active/pending tasks</text>
+
+  <!-- Arrow right to data -->
+  <line x1="378" y1="123" x2="410" y2="123" stroke="#357a57" stroke-width="1.8" marker-end="url(#arrow-green-r)"/>
+
+  <!-- board-data.json box -->
+  <rect x="412" y="88" width="150" height="70" rx="8" fill="#ffffff" stroke="#357a57" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="412" y="88" width="150" height="24" rx="8" fill="#357a57"/>
+  <rect x="412" y="103" width="150" height="9" fill="#357a57"/>
+  <text x="487" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">board-data.json</text>
+  <text x="487" y="124" text-anchor="middle" font-size="10" fill="#718096">203 KB · task store</text>
+  <text x="487" y="140" text-anchor="middle" font-size="9" fill="#1a5b3c">atomic read</text>
+
+  <!-- Arrow right to rendered list -->
+  <line x1="562" y1="123" x2="592" y2="123" stroke="#4a9eca" stroke-width="1.8" marker-end="url(#arrow-right)"/>
+
+  <!-- Renders numbered list box -->
+  <rect x="594" y="88" width="204" height="70" rx="8" fill="#ffffff" stroke="#2b7bbd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="594" y="88" width="204" height="24" rx="8" fill="#2b7bbd"/>
+  <rect x="594" y="103" width="204" height="9" fill="#2b7bbd"/>
+  <text x="696" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Renders Numbered List</text>
+  <text x="696" y="124" text-anchor="middle" font-size="10" fill="#718096">1. Task A  2. Task B…</text>
+  <text x="696" y="140" text-anchor="middle" font-size="9" fill="#718096">brief-index.json written</text>
+
+  <!-- ══════════════════════════════════════
+       ROW 2: iMessage → Dad & Mom
+  ══════════════════════════════════════ -->
+
+  <!-- Down arrow from renders list to iMessage send -->
+  <line x1="696" y1="158" x2="696" y2="186" stroke="#4a9eca" stroke-width="1.8" marker-end="url(#arrow-down)"/>
+
+  <!-- iMessage sent box -->
+  <rect x="594" y="188" width="204" height="68" rx="8" fill="#ffffff" stroke="#2b7bbd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="594" y="188" width="204" height="24" rx="8" fill="#2b7bbd"/>
+  <rect x="594" y="203" width="204" height="9" fill="#2b7bbd"/>
+  <text x="696" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">📤 iMessage Sent</text>
+  <text x="696" y="223" text-anchor="middle" font-size="9" fill="#718096">plugin:imessage → Dad</text>
+  <text x="696" y="237" text-anchor="middle" font-size="9" fill="#718096">plugin:imessage → Mom</text>
+  <text x="696" y="251" text-anchor="middle" font-size="9" fill="#1a5a8c">both receive the brief</text>
+
+  <!-- Arrow right to Dad/Mom reading -->
+  <line x1="798" y1="222" x2="828" y2="222" stroke="#4a9eca" stroke-width="1.8" marker-end="url(#arrow-right)"/>
+
+  <!-- Dad & Mom box -->
+  <rect x="830" y="188" width="148" height="68" rx="8" fill="#ffffff" stroke="#c0603a" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="830" y="188" width="148" height="24" rx="8" fill="#c0603a"/>
+  <rect x="830" y="203" width="148" height="9" fill="#c0603a"/>
+  <text x="904" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">📱 Dad &amp; Mom</text>
+  <text x="904" y="224" text-anchor="middle" font-size="9" fill="#718096">receive numbered brief</text>
+  <text x="904" y="240" text-anchor="middle" font-size="9" fill="#c0603a">read task list</text>
+
+  <!-- ══════════════════════════════════════
+       ROW 3: Reply from family
+  ══════════════════════════════════════ -->
+
+  <!-- Down arrow from Dad/Mom to reply -->
+  <line x1="904" y1="256" x2="904" y2="284" stroke="#c0603a" stroke-width="1.8" marker-end="url(#arrow-coral-d)"/>
+
+  <!-- Reply box -->
+  <rect x="830" y="286" width="148" height="88" rx="8" fill="#ffffff" stroke="#c0603a" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="830" y="286" width="148" height="24" rx="8" fill="#c0603a"/>
+  <rect x="830" y="301" width="148" height="9" fill="#c0603a"/>
+  <text x="904" y="302" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">💬 Reply</text>
+  <text x="904" y="323" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c0603a">"2 done"</text>
+  <text x="904" y="339" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c0603a">"3 snooze 2d"</text>
+  <text x="904" y="358" text-anchor="middle" font-size="9" fill="#718096">"4 skip"</text>
+
+  <!-- Left arrow from family reply to reply handler -->
+  <line x1="830" y1="330" x2="800" y2="330" stroke="#c0603a" stroke-width="1.8" marker-end="url(#arrow-coral-r)"/>
+
+  <!-- Reply Handler box (in process lane) -->
+  <rect x="174" y="296" width="204" height="80" rx="8" fill="#ffffff" stroke="#6240a8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="174" y="296" width="204" height="24" rx="8" fill="#6240a8"/>
+  <rect x="174" y="311" width="204" height="9" fill="#6240a8"/>
+  <text x="276" y="312" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Reply Handler</text>
+  <text x="276" y="333" text-anchor="middle" font-size="9" fill="#718096">parse: "2 done" → task #2</text>
+  <text x="276" y="347" text-anchor="middle" font-size="9" fill="#718096">brief-index.json lookup</text>
+  <text x="276" y="361" text-anchor="middle" font-size="9" fill="#718096">number → task ID</text>
+
+  <!-- Arrow connecting iMessage received to reply handler (curved via two segments) -->
+  <line x1="594" y1="330" x2="398" y2="330" stroke="#c0603a" stroke-width="1.8" marker-end="url(#arrow-coral-r)"/>
+
+  <!-- brief-index.json (in data lane) -->
+  <rect x="412" y="296" width="150" height="80" rx="8" fill="#ffffff" stroke="#357a57" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="412" y="296" width="150" height="24" rx="8" fill="#357a57"/>
+  <rect x="412" y="311" width="150" height="9" fill="#357a57"/>
+  <text x="487" y="312" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">brief-index.json</text>
+  <text x="487" y="334" text-anchor="middle" font-size="9" fill="#718096">maps #2 → task-id</text>
+  <text x="487" y="349" text-anchor="middle" font-size="9" fill="#718096">written at send time</text>
+  <text x="487" y="364" text-anchor="middle" font-size="9" fill="#1a5b3c">ephemeral per brief</text>
+
+  <!-- Double-headed arrow between reply handler and brief-index -->
+  <line x1="378" y1="336" x2="412" y2="336" stroke="#357a57" stroke-width="1.5" marker-end="url(#arrow-green-r)"/>
+
+  <!-- ══════════════════════════════════════
+       ROW 4: Board update
+  ══════════════════════════════════════ -->
+
+  <!-- Down arrow from reply handler to board tools -->
+  <line x1="276" y1="376" x2="276" y2="404" stroke="#6240a8" stroke-width="1.8" marker-end="url(#arrow-purple-d)"/>
+
+  <!-- board-tools/move.js or update.js -->
+  <rect x="174" y="406" width="204" height="58" rx="8" fill="#ffffff" stroke="#6240a8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="174" y="406" width="204" height="24" rx="8" fill="#6240a8"/>
+  <rect x="174" y="421" width="204" height="9" fill="#6240a8"/>
+  <text x="276" y="422" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">board-tools / move.js</text>
+  <text x="276" y="442" text-anchor="middle" font-size="9" fill="#718096">or update.js · done / snooze</text>
+  <text x="276" y="456" text-anchor="middle" font-size="9" fill="#718096">executes state change</text>
+
+  <!-- Arrow right from board-tools to board-data.json -->
+  <line x1="378" y1="435" x2="412" y2="435" stroke="#357a57" stroke-width="1.8" marker-end="url(#arrow-green-r)"/>
+
+  <!-- board-data.json updated (data lane row 4) -->
+  <rect x="412" y="406" width="150" height="58" rx="8" fill="#ffffff" stroke="#357a57" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="412" y="406" width="150" height="24" rx="8" fill="#357a57"/>
+  <rect x="412" y="421" width="150" height="9" fill="#357a57"/>
+  <text x="487" y="422" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">board-data.json</text>
+  <text x="487" y="442" text-anchor="middle" font-size="9" fill="#718096">updated atomically</text>
+  <text x="487" y="456" text-anchor="middle" font-size="9" fill="#1a5b3c">task state changed</text>
+
+  <!-- Arrow right to confirmation -->
+  <line x1="562" y1="435" x2="592" y2="435" stroke="#4a9eca" stroke-width="1.8" marker-end="url(#arrow-right)"/>
+
+  <!-- Confirmation sent (output lane row 4) -->
+  <rect x="594" y="406" width="204" height="58" rx="8" fill="#ffffff" stroke="#2b7bbd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="594" y="406" width="204" height="24" rx="8" fill="#2b7bbd"/>
+  <rect x="594" y="421" width="204" height="9" fill="#2b7bbd"/>
+  <text x="696" y="422" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">✅ Confirmation Sent</text>
+  <text x="696" y="442" text-anchor="middle" font-size="9" fill="#718096">iMessage reply back</text>
+  <text x="696" y="456" text-anchor="middle" font-size="9" fill="#1a5a8c">"Done! Marked 2 complete."</text>
+
+  <!-- Arrow right to family (confirms) -->
+  <line x1="798" y1="435" x2="830" y2="435" stroke="#4a9eca" stroke-width="1.8" marker-end="url(#arrow-right)"/>
+
+  <!-- Family receives confirmation -->
+  <rect x="830" y="406" width="148" height="58" rx="8" fill="#ffffff" stroke="#c0603a" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="830" y="406" width="148" height="24" rx="8" fill="#c0603a"/>
+  <rect x="830" y="421" width="148" height="9" fill="#c0603a"/>
+  <text x="904" y="422" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">📱 Confirmed</text>
+  <text x="904" y="442" text-anchor="middle" font-size="9" fill="#718096">family sees update</text>
+  <text x="904" y="456" text-anchor="middle" font-size="9" fill="#c0603a">loop complete</text>
+
+  <!-- Row connectors (vertical lines showing flow continues down) -->
+  <line x1="276" y1="158" x2="276" y2="296" stroke="#6240a8" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <text x="276" y="232" text-anchor="middle" font-size="8" fill="#94a3b8">Claude LLM</text>
+  <text x="276" y="244" text-anchor="middle" font-size="8" fill="#94a3b8">receives reply,</text>
+  <text x="276" y="256" text-anchor="middle" font-size="8" fill="#94a3b8">invokes handler</text>
+</svg>

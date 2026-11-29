@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Scenarios — Nyche Family System</title>
+<style>
+/* ─── Design Tokens ─────────────────────────────────────── */
+:root {
+  --ground:        #f7f8fc;
+  --text:          #1a1f2e;
+  --accent:        #6240a8;
+  --accent-2:      #c0603a;
+  --midnight:      #0f1623;
+  --surface:       #ffffff;
+  --border:        #e2e8f0;
+  --text-secondary:#5a6478;
+
+  /* Zone colors */
+  --zone-family:    #c0603a;
+  --zone-interface: #2b7bbd;
+  --zone-ai:        #6240a8;
+  --zone-data:      #357a57;
+  --zone-automation:#c26b18;
+  --zone-external:  #6b7a90;
+
+  /* iMessage */
+  --imsg-bubble-left:  #e9e9eb;
+  --imsg-bubble-right: #007aff;
+  --imsg-screen:       #000000;
+  --imsg-frame:        #1c1c1e;
+
+  /* Type scale */
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* ─── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Focus ──────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ─── Nav ─────────────────────────────────────────────────── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--midnight);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 52px;
+}
+.nav-brand {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-right: 20px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.nav-brand:hover { color: rgba(255,255,255,0.7); }
+.nav-link {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.nav-link:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.nav-link.active {
+  color: #fff;
+  background: var(--accent);
+}
+
+/* ─── Layout Primitives ──────────────────────────────────── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ─── Hero ────────────────────────────────────────────────── */
+.hero {
+  background: var(--midnight);
+  padding: 72px 24px 68px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(98,64,168,0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.hero-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.6);
+  max-width: 540px;
+  margin: 0 auto 36px;
+  line-height: 1.6;
+}
+.hero-badges {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.badge {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 100px;
+  padding: 7px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.04em;
+}
+.badge strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ─── Section ─────────────────────────────────────────────── */
+.section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-of-type { border-bottom: none; }
+
+.section-header { margin-bottom: 36px; }
+.section-header .eyebrow { color: var(--accent); margin-bottom: 10px; }
+.section-header h2 {
+  font-size: clamp(22px, 3.5vw, 30px);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.section-header p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 620px;
+  line-height: 1.65;
+}
+
+/* ─── Card ────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* ─── Phone Mockup ─────────────────────────────────────────── */
+.phone-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+.phone {
+  width: 320px;
+  background: var(--imsg-frame);
+  border-radius: 44px;
+  padding: 14px 10px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 24px 60px rgba(0,0,0,0.5),
+    0 8px 24px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+.phone-screen {
+  background: var(--imsg-screen);
+  border-radius: 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 580px;
+}
+
+/* Status bar */
+.phone-statusbar {
+  background: #000;
+  padding: 12px 20px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.phone-time {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+.phone-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.phone-signal {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+}
+.phone-signal span {
+  background: #fff;
+  border-radius: 1px;
+  width: 3px;
+}
+.phone-signal span:nth-child(1) { height: 4px; }
+.phone-signal span:nth-child(2) { height: 6px; }
+.phone-signal span:nth-child(3) { height: 8px; }
+.phone-signal span:nth-child(4) { height: 10px; }
+.phone-wifi {
+  width: 14px;
+  height: 10px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.phone-wifi::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+}
+.phone-battery {
+  width: 22px;
+  height: 11px;
+  border: 1.5px solid rgba(255,255,255,0.7);
+  border-radius: 2px;
+  position: relative;
+}
+.phone-battery::before {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 5px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 0 1px 1px 0;
+}
+.phone-battery::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 65%;
+  bottom: 2px;
+  background: #fff;
+  border-radius: 1px;
+}
+
+/* Contact header */
+.phone-contact {
+  background: #1c1c1e;
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.phone-avatar {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--accent) 0%, #9070d0 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  font-family: var(--font-body);
+}
+.phone-contact-name {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.phone-contact-sub {
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  margin-top: -4px;
+}
+
+/* Messages */
+.phone-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #000;
+  scrollbar-width: none;
+}
+.phone-messages::-webkit-scrollbar { display: none; }
+
+.msg-row {
+  display: flex;
+  flex-direction: column;
+}
+.msg-row.left { align-items: flex-start; }
+.msg-row.right { align-items: flex-end; }
+
+.msg-bubble {
+  max-width: 76%;
+  padding: 9px 13px;
+  font-size: 15px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.msg-row.left .msg-bubble {
+  background: var(--imsg-bubble-left);
+  color: #000;
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+}
+.msg-row.right .msg-bubble {
+  background: var(--imsg-bubble-right);
+  color: #fff;
+  border-radius: 18px;
+  border-bottom-right-radius: 4px;
+}
+.msg-time {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 3px;
+  padding: 0 4px;
+}
+.msg-row.left .msg-time { align-self: flex-start; }
+.msg-row.right .msg-time { align-self: flex-end; }
+
+/* Sender label inside chat (for group chats feel) */
+.msg-sender {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 2px;
+  padding: 0 4px;
+}
+
+/* ─── Mini Bubbles (scenario cards) ──────────────────────── */
+.mini-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+.mini-row {
+  display: flex;
+  flex-direction: column;
+}
+.mini-row.left { align-items: flex-start; }
+.mini-row.right { align-items: flex-end; }
+
+.mini-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+  padding: 0 2px;
+}
+.mini-bubble {
+  max-width: 85%;
+  padding: 7px 11px;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.mini-row.left .mini-bubble {
+  background: #e9e9eb;
+  color: #000;
+  border-radius: 14px;
+  border-bottom-left-radius: 3px;
+}
+.mini-row.right .mini-bubble {
+  background: var(--imsg-bubble-right);
+  color: #fff;
+  border-radius: 14px;
+  border-bottom-right-radius: 3px;
+}
+
+/* ─── Scenario Cards Grid ─────────────────────────────────── */
+.scenarios-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 600px) {
+  .scenarios-grid { grid-template-columns: 1fr; }
+}
+
+.scenario-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.scenario-card .card-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 6px;
+}
+.scenario-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+/* ─── Email Table ─────────────────────────────────────────── */
+.email-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.email-table thead th {
+  text-align: left;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border);
+}
+.email-table tbody tr:nth-child(odd) { background: var(--ground); }
+.email-table tbody tr:nth-child(even) { background: var(--surface); }
+.email-table tbody td {
+  padding: 13px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  line-height: 1.5;
+}
+.email-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--text);
+  min-width: 200px;
+}
+.email-table tbody td:last-child { color: var(--text-secondary); }
+.email-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* ─── Digest Card ─────────────────────────────────────────── */
+.digest-card {
+  background: #fefaf7;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-2);
+  border-radius: 10px;
+  padding: 24px 28px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.digest-card pre {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.digest-card .digest-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  letter-spacing: 0.04em;
+}
+
+/* ─── Board Mockup ─────────────────────────────────────────── */
+.board-section-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 680px) {
+  .board-section-layout { grid-template-columns: 1fr; }
+}
+.board-mockup {
+  background: #1a1f2e;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  font-family: var(--font-mono);
+}
+.board-toolbar {
+  background: #232940;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.board-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.board-dot.red   { background: #ff5f57; }
+.board-dot.yel   { background: #febc2e; }
+.board-dot.grn   { background: #28c840; }
+.board-url {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.03em;
+}
+.board-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,0.07);
+}
+.board-col {
+  background: #1a1f2e;
+  padding: 10px;
+}
+.board-col-head {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.board-task {
+  background: #232940;
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-bottom: 7px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.75);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.board-task.overdue {
+  border-left: 2px solid #ef4444;
+}
+.overdue-badge {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ef4444;
+  margin-bottom: 3px;
+}
+.board-task-meta {
+  font-size: 9px;
+  color: rgba(255,255,255,0.3);
+  margin-top: 4px;
+}
+
+/* ─── Automation Cards ────────────────────────────────────── */
+.auto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 600px) {
+  .auto-grid { grid-template-columns: 1fr; }
+}
+.auto-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: border-top-color 0.2s;
+}
+.auto-card:hover,
+.auto-card.active {
+  border-top-color: var(--accent);
+}
+.auto-icon {
+  font-size: 26px;
+  margin-bottom: 10px;
+  display: block;
+  line-height: 1;
+}
+.auto-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.auto-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ─── Code Inline ─────────────────────────────────────────── */
+code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--text);
+}
+
+/* ─── Footer ──────────────────────────────────────────────── */
+footer {
+  background: var(--midnight);
+  padding: 32px 24px;
+  text-align: center;
+}
+footer p {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.06em;
+}
+
+/* ─── Utility ─────────────────────────────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav class="nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">Zazu</a>
+    <a href="../index.html" class="nav-link">Overview</a>
+    <a href="components.html" class="nav-link">Components</a>
+    <a href="data-flows.html" class="nav-link">Data Flows</a>
+    <a href="user-scenarios.html" class="nav-link active" aria-current="page">Scenarios</a>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Scenarios</span>
+    <h1>What the family can do</h1>
+    <p class="hero-sub">Zazu communicates through iMessage — the same app the family already uses. Here's what that looks like in practice.</p>
+    <div class="hero-badges">
+      <span class="badge"><strong>11</strong> board tools</span>
+      <span class="badge"><strong>6</strong> scheduled automations</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════ MORNING ROUTINE ══════════════ -->
+<section class="section" aria-labelledby="morning-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Daily Brief</span>
+      <h2 id="morning-heading">Every morning at 7am</h2>
+      <p>Before anyone has to ask, Zazu sends the family a numbered task list. The numbering matters: reply with a number and a command to act on it instantly.</p>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="phone" role="img" aria-label="iMessage conversation showing Zazu's morning brief and Dad's reply">
+        <div class="phone-screen">
+
+          <!-- Status bar -->
+          <div class="phone-statusbar" aria-hidden="true">
+            <span class="phone-time">9:03 AM</span>
+            <div class="phone-icons">
+              <div class="phone-signal">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="phone-wifi"></div>
+              <div class="phone-battery"></div>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="phone-contact" aria-hidden="true">
+            <div class="phone-avatar">Z</div>
+            <span class="phone-contact-name">Zazu</span>
+            <span class="phone-contact-sub">Family Assistant</span>
+          </div>
+
+          <!-- Messages -->
+          <div class="phone-messages" role="log" aria-label="Messages">
+
+            <div class="msg-row left">
+              <div class="msg-bubble">Good morning! Here's your day:
+
+🚨 Overdue
+  1. Renew British passport — Dad
+
+📅 This week
+  2. Pay Primrose invoice — shared
+  3. Home insurance renewal — Dad
+  4. Book AJ 18-month check-up — Mom
+
+📋 http://100.90.94.15:3000</div>
+              <span class="msg-time">7:03 AM</span>
+            </div>
+
+            <div class="msg-row right">
+              <div class="msg-bubble">1 done, 2 done</div>
+              <span class="msg-time">7:11 AM</span>
+            </div>
+
+            <div class="msg-row left">
+              <div class="msg-bubble">✅ British passport renewal and Primrose invoice marked complete.</div>
+              <span class="msg-time">7:11 AM</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AD-HOC ══════════════ -->
+<section class="section" aria-labelledby="adhoc-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Ad-Hoc</span>
+      <h2 id="adhoc-heading">Six things you can do any time</h2>
+    </div>
+
+    <div class="scenarios-grid">
+
+      <!-- 1: Task -->
+      <div class="scenario-card card">
+        <span class="card-eyebrow">Task</span>
+        <h3>Adding something to the board</h3>
+        <div class="mini-chat" aria-label="Example: adding a task">
+          <div class="mini-row right">
+            <span class="mini-label">Dad</span>
+            <div class="mini-bubble">Add task: call dentist to schedule AJ's first appointment</div>
+          </div>
+          <div class="mini-row left">
+            <span class="mini-label">Zazu</span>
+            <div class="mini-bubble">Added — task #47: Call dentist for AJ's first appointment. Assigned to you.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2: Calendar -->
+      <div class="scenario-card card">
+        <span class="card-eyebrow">Calendar</span>
+        <h3>Checking this week's events</h3>
+        <div class="mini-chat" aria-label="Example: checking events">
+          <div class="mini-row right">
+            <span class="mini-label">Mom</span>
+            <div class="mini-bubble">Any events this week at Primrose?</div>
+          </div>
+          <div class="mini-row left">
+            <span class="mini-label">Zazu</span>
+            <div class="mini-bubble">Two this week: Thanksgiving Feast on Thursday at 11am, and the Friday parent pickup at 3pm instead of 4pm.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3: Reminder -->
+      <div class="scenario-card card">
+        <span class="card-eyebrow">Reminder</span>
+        <h3>Setting a reminder for both of you</h3>
+        <div class="mini-chat" aria-label="Example: setting a reminder">
+          <div class="mini-row right">
+            <span class="mini-label">Dad</span>
+            <div class="mini-bubble">Remind me and Mom to pick up diapers tonight at 7pm</div>
+          </div>
+          <div class="mini-row left">
+            <span class="mini-label">Zazu</span>
+            <div class="mini-bubble">Done — reminder set for 7:00 PM. I'll message both of you.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4: Board -->
+      <div class="scenario-card card">
+        <span class="card-eyebrow">Board</span>
+        <h3>Snoozing a task</h3>
+        <div class="mini-chat" aria-label="Example: snoozing a task">
+          <div class="mini-row right">
+            <span class="mini-label">Dad</span>
+            <div class="mini-bubble">5 snooze 7d</div>
+          </div>
+          <div class="mini-row left">
+            <span class="mini-label">Zazu</span>
+            <div class="mini-bubble">Task 5 (home insurance renewal) snoozed until Nov 28.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5: AJ -->
+      <div class="scenario-card card">
+        <span class="card-eyebrow">AJ</span>
+        <h3>What happened at daycare</h3>
+        <div class="mini-chat" aria-label="Example: AJ daycare recap">
+          <div class="mini-row right">
+            <span class="mini-label">Mom</span>
+            <div class="mini-bubble">What did AJ do at daycare last week?</div>
+          </div>
+          <div class="mini-row left">
+            <span class="mini-label">Zazu</span>
+            <div class="mini-bubble">Last week he worked on sharing and cooperation, explored texture painting with a comb, and sorted objects by size. Full digest sent Friday.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6: Research -->
+      <div class="scenario-card card">
+        <span class="card-eyebrow">Research</span>
+        <h3>Quick research</h3>
+        <div class="mini-chat" aria-label="Example: quick research">
+          <div class="mini-row right">
+            <span class="mini-label">Dad</span>
+            <div class="mini-bubble">What are the requirements for renewing a British passport from the US?</div>
+          </div>
+          <div class="mini-row left">
+            <span class="mini-label">Zazu</span>
+            <div class="mini-bubble">You'll need your current passport, a completed OS/R form, two new photos, and the fee (£98.50 as of 2026). Takes 6–10 weeks. Want me to add a reminder to get photos taken?</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ EMAIL ══════════════ -->
+<section class="section" aria-labelledby="email-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Email</span>
+      <h2 id="email-heading">Emails you never have to manage</h2>
+      <p>The Gmail scanner runs every 2 hours. Certain senders trigger automatic handling — no manual review needed.</p>
+    </div>
+
+    <div class="email-table-wrap">
+      <table class="email-table">
+        <thead>
+          <tr>
+            <th scope="col">Email Source</th>
+            <th scope="col">What Zazu Does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ProCare daily summary (AJ's daycare)</td>
+            <td>Logged and used in the Friday weekly digest</td>
+          </tr>
+          <tr>
+            <td>Primrose monthly newsletter</td>
+            <td>Events extracted and added to Apple Calendar</td>
+          </tr>
+          <tr>
+            <td>Primrose office messages</td>
+            <td>Board task created automatically</td>
+          </tr>
+          <tr>
+            <td>Contractor or vendor email</td>
+            <td>Board task created with due date if mentioned</td>
+          </tr>
+          <tr>
+            <td>Calendar invites (forwarded to Gmail)</td>
+            <td>Parsed and added to Family calendar with full details</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WEEKLY DIGEST ══════════════ -->
+<section class="section" aria-labelledby="digest-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Friday 9pm</span>
+      <h2 id="digest-heading">The AJ weekly digest</h2>
+      <p>Every Friday at 9pm, Zazu compiles the week's ProCare summaries and sends a digest. It's the one message the family looks forward to most.</p>
+    </div>
+
+    <div class="digest-card">
+      <pre>🧒 AJ this week (10/30/2026–11/05/2026 · 4 days of reports)
+
+What he got up to:
+• Sorted large and small objects into two piles — an early math moment
+• Explored texture painting using a comb as a brush
+• Practiced sharing and cooperation on a large group mural
+• Read a book about sharing with his class
+
+Themes showing up this week: sharing &amp; friends, art &amp; making, books &amp; stories</pre>
+      <div class="digest-meta">4 reports from ProCare · Primrose Dunwoody</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BOARD WEB APP ══════════════ -->
+<section class="section" aria-labelledby="board-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Web</span>
+      <h2 id="board-heading">The full board, from anywhere on Tailscale</h2>
+    </div>
+
+    <div class="board-section-layout">
+      <div>
+        <p style="font-size:16px;color:var(--text-secondary);line-height:1.65;margin-bottom:20px;">When iMessage isn't enough, the full task board is one URL away — accessible from any device on the family's Tailscale network. It shows all tasks by stage, flags overdue items in red, and keeps a full history.</p>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;">Available at <code>http://100.90.94.15:3000</code> from any trusted device — phone, laptop, or tablet.</p>
+      </div>
+
+      <div class="board-mockup" aria-label="Simplified board UI mockup" role="img">
+        <div class="board-toolbar" aria-hidden="true">
+          <div class="board-dot red"></div>
+          <div class="board-dot yel"></div>
+          <div class="board-dot grn"></div>
+          <div class="board-url">http://100.90.94.15:3000</div>
+        </div>
+        <div class="board-cols">
+          <div class="board-col">
+            <div class="board-col-head">To Do</div>
+            <div class="board-task overdue">
+              <div class="overdue-badge">Overdue</div>
+              <div>Renew British passport</div>
+              <div class="board-task-meta">Dad · due Oct 1</div>
+            </div>
+            <div class="board-task">
+              <div>Book AJ 18-month check-up</div>
+              <div class="board-task-meta">Mom · due Nov 15</div>
+            </div>
+            <div class="board-task">
+              <div>Home insurance renewal</div>
+              <div class="board-task-meta">Dad · due Nov 28</div>
+            </div>
+          </div>
+          <div class="board-col">
+            <div class="board-col-head">In Progress</div>
+            <div class="board-task">
+              <div>Call dentist for AJ</div>
+              <div class="board-task-meta">Dad · started today</div>
+            </div>
+            <div class="board-task">
+              <div>Ghana nanny outreach</div>
+              <div class="board-task-meta">Mom · in progress</div>
+            </div>
+          </div>
+          <div class="board-col">
+            <div class="board-col-head">Done</div>
+            <div class="board-task">
+              <div>Pay Primrose invoice</div>
+              <div class="board-task-meta">shared · done today</div>
+            </div>
+            <div class="board-task">
+              <div>Acrisure quote review</div>
+              <div class="board-task-meta">Dad · done Oct 28</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AUTOMATION JOBS ══════════════ -->
+<section class="section" aria-labelledby="auto-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Automated</span>
+      <h2 id="auto-heading">Things Zazu does without being asked</h2>
+    </div>
+
+    <div class="auto-grid">
+
+      <div class="auto-card active">
+        <span class="auto-icon" aria-hidden="true">📬</span>
+        <h3>Email scan every 2 hours</h3>
+        <p>Checks Gmail for action items, school updates, and vendor messages. No inbox management required.</p>
+      </div>
+
+      <div class="auto-card">
+        <span class="auto-icon" aria-hidden="true">🏫</span>
+        <h3>Daily ProCare processing</h3>
+        <p>Reads AJ's daycare summary each afternoon and stores it for the Friday digest.</p>
+      </div>
+
+      <div class="auto-card">
+        <span class="auto-icon" aria-hidden="true">📅</span>
+        <h3>School events → Apple Calendar</h3>
+        <p>Primrose newsletters are parsed automatically. Events land in the family calendar before anyone has to open an email.</p>
+      </div>
+
+      <div class="auto-card">
+        <span class="auto-icon" aria-hidden="true">📊</span>
+        <h3>Monthly finance analytics</h3>
+        <p>Runs the finance pipeline once a month — rent, expenses, property summaries — and stages a report for review.</p>
+      </div>
+
+      <div class="auto-card">
+        <span class="auto-icon" aria-hidden="true">🔍</span>
+        <h3>Connectivity monitor</h3>
+        <p>Checks network reachability every 15 minutes. Sends an iMessage alert if the home server goes offline.</p>
+      </div>
+
+      <div class="auto-card">
+        <span class="auto-icon" aria-hidden="true">🌙</span>
+        <h3>Midnight board snapshots</h3>
+        <p>Commits the full board state to git every night — a durable audit trail of everything the family has worked on.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <p>Nyche Family System &nbsp;·&nbsp; Designed &amp; built by Nana Essilfie-Conduah &nbsp;·&nbsp; 2026</p>
+</footer>
+
+</body>
+</html>

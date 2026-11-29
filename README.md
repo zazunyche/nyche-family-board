@@ -1,221 +1,163 @@
-# 🏠 Nyche Family Board
+# Nyche Family System
 
-**Managed by Zazu. Viewed by the family.**
+*Private, local-first AI-powered family assistant*
 
----
-
-## What this is
-
-A persistent household task board for the Nyche family, running on the Mac Mini alongside Zazu. Zazu reads and writes `board-data.json` using the board tools, receives tasks from iMessage/Gmail/Calendar, and delivers briefings and reminders through her existing iMessage channel.
-
-The board solves Zazu's core limitation: **state was previously conversational**, lost between sessions. Now it's external, structured, and always available.
+Zazu is a personal AI assistant that runs on the family Mac mini and communicates through iMessage — no new app, no new accounts. Text it like a person: add tasks, ask what's on the calendar, get a morning brief. Everything stays on your Mac: no cloud task storage, no third-party sync. The AI brain (Claude) processes messages, the Mac handles scheduling, and your family stays coordinated.
 
 ---
 
-## Architecture
+## ✨ What it does
+
+- **📱 Communicate naturally via iMessage** — no new app. Dad, Mom, and other family members text Zazu directly from their existing iPhones.
+- **📋 Daily 7am task brief** — a weekday morning summary of open tasks, today's calendar events, and anything time-sensitive. Delivered by text with one-tap reply codes.
+- **🏫 Tracks your child's daycare automatically** — ProCare/Primrose email integration: daily reports and newsletters parsed into calendar events and weekly digests.
+- **📅 Keeps the family calendar up to date** — Zazu reads and writes Apple Calendar directly. Add events by text; it handles the rest.
+- **📬 Scans household email** — monitors Gmail for appointment confirmations, school notices, utility alerts, and creates board tasks automatically.
+- **🔒 All data stays on your Mac** — `board-data.json` is a local file. No Notion, no Todoist, no cloud task storage.
+- **📊 Finance analytics pipeline** — a 6-phase Python pipeline for household finance tracking and reporting.
+- **🌐 Board accessible from any device** — a local web app shows all tasks and history. Add Tailscale for remote access from anywhere.
+- **🔁 Self-healing** — a connectivity watchdog checks health every 15 minutes and alerts on failure. A nightly deadman job takes a git snapshot and logs system state.
+
+---
+
+## 🏗️ Architecture
+
+Zazu is a loop: iMessages come in, Claude processes them with access to board tools and Apple APIs, results write to local storage, and scheduled jobs push outputs back out as texts or calendar events.
 
 ```
-board-data.json          ← Source of truth (all household tasks, reminders, vehicles)
-     ↑ ↓
-board-tools/*.js         ← Zazu's read/write scripts (called from claude -p prompts)
-     ↑ ↓
-scripts/*.sh             ← launchd one-shots (follow daily-briefing.sh pattern exactly)
-     ↑
-launchd plists           ← Scheduling (never cron — launchd only)
-     ↑
-Zazu iMessage channel    ← All iMessages go through mcp__plugin_imessage__* tools
+Dad/Mom iMessage
+       |
+       v
+  Claude AI  <---->  ~/.claude/system-prompt.md
+  (Claude Code +           (persona + family config)
+   iMessage MCP)
+       |
+       v
+  board-tools/          board-data.json
+  (11 CLI tools)   <-->  (central task store)
+       |
+       v
+  launchd (6 jobs)
+  - board-briefing  → iMessage (7am brief)
+  - gmail-scan      → board-data.json (new tasks from email)
+  - newsletter-scan → Apple Calendar (school events)
+  - aj-weekly       → iMessage (weekly child digest)
+  - connectivity-watchdog → iMessage (alerts)
+  - deadman-heartbeat     → git snapshot + health log
+       |
+       v
+  Gmail (IMAP)  |  Apple Calendar (osascript)
 ```
 
-**Key principle:** Board scripts never send iMessages directly. They output text or update `board-data.json`. Zazu's channel session handles all delivery.
+Full architecture documentation — component diagrams, data flow maps, and user scenario walkthroughs — is in [docs/architecture/](docs/architecture/).
 
 ---
 
-## File layout
+## 🗂️ Project Structure
 
 ```
 family-board/
-├── board-data.json              ← SOURCE OF TRUTH
-├── server.js                    ← Local web server (port 3000)
-├── package.json
-│
-├── board-tools/                 ← Zazu's read/write scripts
-│   ├── zazu-context.js          ← MAIN: outputs context block for claude -p prompts
-│   ├── read.js                  ← Human-readable board state
-│   ├── add.js                   ← Add a new task
-│   ├── update.js                ← Update any task field
-│   ├── move.js                  ← Move task to new stage
-│   └── mark-reminded.js         ← Mark a pending reminder as sent
-│
-├── scripts/                     ← Shell scripts called by launchd
-│   ├── board-briefing.sh        ← 7:00am: board-context → claude -p → iMessage
-│   ├── board-reminders.sh       ← 8:00am: pending reminders → claude -p → iMessage
-│   ├── gmail-scan.sh            ← Every 2h: Gmail scan → tasks + calendar + reminders
-│   ├── midnight-commit.sh       ← 12:00am: git commit board-data.json
-│   ├── generate-snapshot.js     ← On-demand HTML snapshot
-│   ├── setup.sh                 ← One-time install
-│   └── patch-system-prompt.md  ← What to add to ~/.claude/system-prompt.md
-│
-├── launchd/                     ← Plist files (copy to ~/Library/LaunchAgents/)
+├── board-data.json         # Central task store (atomic JSON)
+├── server.js               # Board web app (Node.js, port 3000)
+├── board-tools/            # 11 CLI tools (add/read/update/move/brief/archive...)
+├── scripts/                # 29 automation scripts
+│   ├── board-briefing.sh   # Morning brief generator
+│   ├── aj-weekly.py        # Weekly child daycare digest
+│   ├── newsletter-scan.py  # School emails → Apple Calendar events
+│   ├── gmail-scan.sh       # Gmail inbox → board tasks
+│   ├── health-check.sh     # 11-point system health check
+│   └── ...
+├── launchd/                # macOS scheduled job configs (6 agents)
 │   ├── com.zazu.board-briefing.plist
 │   ├── com.zazu.gmail-scan.plist
-│   ├── com.zazu.board-reminders.plist
-│   └── com.zazu.board-midnight-commit.plist
-│
-└── public/
-    └── index.html               ← Visual Kanban board UI
+│   ├── com.zazu.newsletter-scan.plist
+│   ├── com.zazu.aj-weekly.plist
+│   ├── com.zazu.connectivity-watchdog.plist
+│   └── com.zazu.deadman-heartbeat.plist
+├── finance/                # Household analytics pipeline (6-phase Python)
+├── learning/               # AI curriculum delivery (50-day course)
+├── docs/
+│   ├── architecture/       # HTML docs + SVG system diagrams
+│   │   ├── index.html
+│   │   ├── components.html
+│   │   ├── data-flows.html
+│   │   └── user-scenarios.html
+│   └── setup.md            # Step-by-step setup guide
+├── logs/                   # Operational logs (one file per job)
+└── setup/
+    └── zazu-system-prompt.md  # Base system prompt template
+```
+
+**Config files (not in repo — created locally):**
+
+```
+~/.zazu-config              # Family phone numbers, emails, auth tokens
+~/.zazu-email-creds         # Gmail App Password
+~/.claude/system-prompt.md  # Zazu's persona + family-specific instructions
+~/.claude/channels/imessage/access.json  # iMessage allowlist
 ```
 
 ---
 
-## Installation
+## 🚀 Quick Start
 
-```bash
-bash ~/family-board/scripts/setup.sh
-```
+See [docs/setup.md](docs/setup.md) for the full step-by-step setup guide — from cloning the repo to your first morning brief.
 
-Then add the board integration block to `~/.claude/system-prompt.md`:
-```bash
-cat ~/family-board/scripts/patch-system-prompt.md
-# Copy the block under "Patching Zazu's system-prompt.md" and append it
-```
+**Prerequisites:** Mac (macOS 13+), Anthropic API key, iPhones, Gmail account for Zazu, Node.js 18+, Python 3.9+.
 
 ---
 
-## Scheduled jobs (launchd)
+## 📖 Documentation
 
-| Time | Job | Script |
-|---|---|---|
-| 7:00am daily | `com.zazu.board-briefing` | `board-briefing.sh` |
-| 8:00am daily | `com.zazu.board-reminders` | `board-reminders.sh` |
-| Every 2h, 7:30am–9pm | `com.zazu.gmail-scan` | `gmail-scan.sh` |
-| 12:00am daily | `com.zazu.board-midnight-commit` | `midnight-commit.sh` |
-
-All jobs follow the `com.zazu.daily-briefing` pattern: shell script → `claude -p` with context embedded.
-
-**To test a job immediately:**
-```bash
-launchctl start com.zazu.board-briefing
-tail -f /tmp/zazu-board-briefing.stdout.log
-```
-
-**To add a new recurring behavior:** follow the launchd pattern in `launchd/` — never use crontab.
+- [Architecture Overview](docs/architecture/index.html)
+- [System Components](docs/architecture/components.html)
+- [Data Flows](docs/architecture/data-flows.html)
+- [User Scenarios](docs/architecture/user-scenarios.html)
+- [Setup Guide](docs/setup.md)
 
 ---
 
-## Zazu's board tools (quick reference)
+## 🔧 Key Design Decisions
 
-```bash
-# What's on the board right now (for embedding in prompts)
-node board-tools/zazu-context.js
+- **iMessage over a custom app.** Zero friction for the family. Everyone already uses iMessage. No install, no login, no learning curve. The AI meets the family where they already are.
 
-# Brief version (urgent + stalled only)
-node board-tools/zazu-context.js --brief
+- **Apple Calendar over Google Calendar.** The family calendar already lives in iCloud and is shared natively. Zazu writes to it directly via `osascript` — no OAuth, no API keys, no sync delay.
 
-# Human-readable text
-node board-tools/read.js --text
+- **Deterministic email parsing over cloud LLM calls.** ProCare daily summaries and Primrose newsletters are parsed with IMAP + regex, not sent to an LLM. This is faster, cheaper, more reliable, and keeps daycare data off external servers.
 
-# Add a task (prints new task ID)
-node board-tools/add.js \
-  --title "Call HVAC company" \
-  --category HOME --owner DAD --priority HIGH \
-  --stage ACTIVE --due 2025-06-10 \
-  --notes "Carrier unit making noise" \
-  --source imessage --actor ZAZU
-
-# Move a task
-node board-tools/move.js --task t_001 --to done --actor DAD
-
-# Update a task
-node board-tools/update.js --task t_001 --owner MOM --actor ZAZU
-node board-tools/update.js --task t_002 --snooze 2025-07-01 --actor DAD
-node board-tools/update.js --task t_002 --zazuNotes "3 quotes obtained..." --actor ZAZU
-
-# Mark a reminder delivered
-node board-tools/mark-reminded.js --reminder rem_abc123
-
-# Generate HTML snapshot
-node scripts/generate-snapshot.js --open
-```
+- **launchd over cron.** macOS launchd is native, integrates with the TCC permission system, respects system sleep/wake, and loads automatically on login without any extra tooling. Cron on modern macOS has TCC issues that launchd handles cleanly.
 
 ---
 
-## iMessage handle format
+## 📊 Current Status (Nov 2026)
 
-Phone numbers work — this matches Zazu's allowlist in `~/.claude/channels/imessage/access.json`.
-
-Contact handles are stored in `~/.zazu-config` (not committed). Scripts source this file at runtime.
-
----
-
-## board-data.json structure
-
-```
-meta          — version, lastUpdated, lastUpdatedBy, timezone
-settings      — staleThresholdDays, owners (with iMessage handles), calendar config
-tasks[]       — all task objects
-vehicles[]    — vehicle records with registration/insurance dates
-vendors{}     — contractor log
-goals[]       — household goals linked to task IDs
-pendingReminders[] — scheduled iMessage reminders (created by gmail-scan, sent by board-reminders)
-```
-
-### Task object fields
-```
-id             — unique (t_xxxxx)
-title          — task name
-notes          — human context
-zazuNotes      — Zazu's research (separate from human notes)
-category       — HOME|VEHICLES|FAMILY|ADMIN|YARD|GOALS
-stage          — IDEA|RESEARCH|ACTIVE|ASSIGNED|DONE
-priority       — HIGH|MEDIUM|LOW
-owner          — DAD|MOM|BOTH|ZAZU
-dueDate        — YYYY-MM-DD or null
-snoozedUntil   — date; Zazu skips until this date
-recurrence     — yearly|quarterly|monthly|null
-source         — manual|imessage|calendar|email
-briefCount     — how many times surfaced (Zazu uses to avoid nagging)
-lastBriefed    — ISO timestamp of last briefing mention
-history[]      — append-only audit log: { timestamp, actor, change }
-```
+- ✅ 11/11 health checks passing
+- ✅ 6 launchd agents running and healthy
+- ✅ Board in steady state: all core automation live
+- ✅ iMessage channel: active, responding
+- ✅ Email scanning: gmail-scan and newsletter-scan operational
+- ✅ AJ weekly digest: active
+- ✅ Nightly git snapshots: running
 
 ---
 
-## Viewing the board
+## 🤝 Running Your Own Instance
 
-**On home network:**
-```
-http://macmini.local:3000
-```
+This system is designed to be reproduced. The core logic is family-agnostic; the customization is in a handful of config files and the system prompt.
 
-**Anywhere (Phase 3 — GitHub Pages):**
-See Phase 3 section below.
+**Key things to change for your family:**
 
----
+- Phone numbers (`~/.zazu-config`, system prompt)
+- Email addresses (Zazu Gmail, family emails)
+- Child's name, age, school name, and school email sender pattern (or remove the AJ section entirely)
+- Apple Calendar name (default: "Family")
+- Location and timezone
+- System prompt persona and family details
 
-## Email integration: the Spirit Day flow
-
-1. Daycare emails: *"Thursday Sept 12 is Spirit Day — wear ORANGE"*
-2. Dad or Mom forwards it to their Gmail account
-3. `com.zazu.gmail-scan` fires within 2 hours
-4. Zazu reads the email via `mcp__claude_ai_Gmail__*`
-5. Claude parses it: date Sept 12, action "wear orange", category FAMILY
-6. Board task created: "Child_1 wear orange — Spirit Day at daycare" [FAMILY, BOTH]
-7. Calendar event created on Sept 12 (via osascript or Google Calendar MCP)
-8. Reminder entries added to `pendingReminders[]`:
-   - Sept 10: "📅 In 2 days: Child_1 wears orange — Spirit Day Thursday! — Zazu"
-   - Sept 12: "🌅 Today: Don't forget — Child_1 needs to wear orange for Spirit Day! 🧡 — Zazu"
-9. Confirmation iMessage sent: "✓ Got it — board task created + calendar event + reminders set — Zazu"
+See [docs/setup.md](docs/setup.md) for the full walkthrough.
 
 ---
 
-## Phase 3: GitHub Pages (when ready)
+## License / Credits
 
-1. Create GitHub repo, add remote, push
-2. Enable GitHub Pages on `main` branch
-3. Add JS password gate to `public/index.html`
-4. Update `midnight-commit.sh` to also `git push`
-5. Board UI reads from raw GitHub URL instead of `/api/board`
-
----
-
-*Nyche Family Board v2.0 · Built with Claude · Managed by Zazu*
+Built by Nana Essilfie-Conduah, 2026. Personal project — not affiliated with Anthropic.

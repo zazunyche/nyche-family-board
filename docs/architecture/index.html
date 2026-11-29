@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyche Family System — Overview & Architecture</title>
+  <style>
+    /* =====================================================
+       DESIGN TOKENS
+       ===================================================== */
+    :root {
+      --ground: #f7f8fc;
+      --text: #1a1f2e;
+      --accent: #6240a8;
+      --accent-2: #c0603a;
+      --midnight: #0f1623;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text-secondary: #5a6478;
+
+      /* Zone colors — left-border accents only */
+      --zone-family: #c0603a;
+      --zone-interface: #2b7bbd;
+      --zone-ai: #6240a8;
+      --zone-data: #357a57;
+      --zone-automation: #c26b18;
+      --zone-external: #6b7a90;
+
+      --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+      --radius-card: 10px;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --max-width: 900px;
+    }
+
+    /* =====================================================
+       RESET & BASE
+       ===================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    body {
+      background: var(--ground);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    a:hover { opacity: 0.75; }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-body);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #f1f5f9;
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+
+    /* =====================================================
+       NAV
+       ===================================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--midnight);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 52px;
+    }
+
+    .nav-wordmark {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.08em;
+      margin-right: auto;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.72);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      opacity: 1;
+    }
+
+    .nav-links a.active {
+      color: #fff;
+      background: var(--accent);
+      opacity: 1;
+    }
+
+    .nav-links a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-wordmark { display: none; }
+      .nav-links a { padding: 6px 9px; font-size: 13px; }
+    }
+
+    @media (max-width: 400px) {
+      .nav-links a { padding: 5px 7px; font-size: 12px; }
+    }
+
+    /* =====================================================
+       HERO
+       ===================================================== */
+    .hero {
+      background: var(--midnight);
+      color: #fff;
+      padding: 72px 24px 68px;
+    }
+
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .hero-callsign {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero-zazu {
+      font-family: var(--font-mono);
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.56);
+      max-width: 660px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.80);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 100px;
+      padding: 6px 14px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* =====================================================
+       PAGE BODY
+       ===================================================== */
+    .page-body {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px 100px;
+    }
+
+    /* =====================================================
+       SECTION RHYTHM
+       ===================================================== */
+    .section {
+      margin-top: 72px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 28px;
+      letter-spacing: -0.01em;
+    }
+
+    /* =====================================================
+       CARDS (shared)
+       ===================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* =====================================================
+       SYSTEM OVERVIEW DIAGRAM CARD
+       ===================================================== */
+    .diagram-card {
+      background: #f3f0fa;
+      border: 1px solid #ddd6f5;
+      border-radius: var(--radius-card);
+      padding: 28px 28px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .diagram-card figure {
+      margin: 0;
+    }
+
+    .diagram-card img {
+      max-width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .diagram-card figcaption {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .diagram-note {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      border-top: 1px solid #ddd6f5;
+      padding-top: 14px;
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       PRINCIPLES GRID (2×2)
+       ===================================================== */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 580px) {
+      .principles-grid { grid-template-columns: 1fr; }
+    }
+
+    .principle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .principle-icon {
+      font-size: 24px;
+      display: block;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .principle-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .principle-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =====================================================
+       COMPONENT LIST
+       ===================================================== */
+    .component-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .component-list { grid-template-columns: 1fr; }
+    }
+
+    .component-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px 16px 20px;
+      box-shadow: var(--shadow-card);
+      border-left-width: 3px;
+      border-left-style: solid;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .component-row-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .component-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .type-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: var(--ground);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .component-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       QUICK NAV CARDS
+       ===================================================== */
+    .quick-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .quick-nav { grid-template-columns: 1fr; }
+    }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .quick-card:hover {
+      border-color: #c5b8e8;
+      box-shadow: 0 4px 12px rgba(98, 64, 168, 0.10);
+      opacity: 1;
+    }
+
+    .quick-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .quick-card-arrow {
+      font-size: 18px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .quick-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quick-card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* =====================================================
+       FOOTER AREA
+       ===================================================== */
+    .footer-note {
+      margin-top: 72px;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .site-footer {
+      margin-top: 20px;
+      padding: 28px 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <span class="nav-wordmark">ZAZU / NYCHE</span>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="active" aria-current="page">Overview</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="data-flows.html">Data Flows</a></li>
+        <li><a href="user-scenarios.html">Scenarios</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-callsign">Architecture &amp; Overview</span>
+      <h1>Nyche Family System</h1>
+      <span class="hero-zazu">ZAZU</span>
+      <p class="hero-subtitle">A private, local-first AI assistant for the Nyche family</p>
+      <p class="hero-tagline">
+        Zazu runs quietly on the family Mac in Atlanta — processing iMessages from Nana and Nana Yaa,
+        managing the household task board, tracking AJ's days at Primrose daycare, and keeping the
+        family calendar in sync. It has been running continuously since June 6, 2026.
+      </p>
+      <div class="hero-badges" role="list" aria-label="System status">
+        <span class="badge" role="listitem">Live since June 2026</span>
+        <span class="badge" role="listitem">Local — data never leaves the Mac</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE BODY -->
+  <main class="page-body">
+
+    <!-- SYSTEM OVERVIEW DIAGRAM -->
+    <section class="section" aria-labelledby="diagram-heading">
+      <span class="eyebrow">Architecture</span>
+      <h2 class="section-heading" id="diagram-heading">System Overview</h2>
+
+      <div class="diagram-card">
+        <figure>
+          <img src="system-overview.svg" alt="System Architecture Overview — a diagram showing how iMessage, the board web app, Gmail scanner, Apple Calendar, and local AI components connect through a central orchestration layer.">
+          <figcaption>
+            How the pieces connect. <a href="system-overview.svg">View full diagram →</a>
+          </figcaption>
+        </figure>
+        <p class="diagram-note">
+          The <code>system-overview.svg</code> diagram shows the full data flow end-to-end.
+          See the <a href="data-flows.html">Data Flows page</a> for a prose walkthrough of each path.
+        </p>
+      </div>
+    </section>
+
+    <!-- CORE PRINCIPLES -->
+    <section class="section" aria-labelledby="principles-heading">
+      <span class="eyebrow">Principles</span>
+      <h2 class="section-heading" id="principles-heading">Built on four ideas</h2>
+
+      <div class="principles-grid">
+
+        <div class="principle-card">
+          <span class="principle-icon" aria-hidden="true">🔒</span>
+          <div class="principle-title">Private by Design</div>
+          <p class="principle-desc">
+            All task data stays on the family Mac. Email is read via IMAP directly — no Gmail API,
+            no OAuth tokens stored in the cloud.
+          </p>
+        </div>
+
+        <div class="principle-card">
+          <span class="principle-icon" aria-hidden="true">📱</span>
+          <div class="principle-title">Native Interfaces</div>
+          <p class="principle-desc">
+            iMessage for conversations, Apple Calendar for events. No new app to install,
+            no login to remember.
+          </p>
+        </div>
+
+        <div class="principle-card">
+          <span class="principle-icon" aria-hidden="true">⏱</span>
+          <div class="principle-title">Always On</div>
+          <p class="principle-desc">
+            Runs 24/7 in a persistent tmux session. Six scheduled jobs handle briefing,
+            email scanning, and AJ digests while the family sleeps.
+          </p>
+        </div>
+
+        <div class="principle-card">
+          <span class="principle-icon" aria-hidden="true">⚙️</span>
+          <div class="principle-title">Deterministic Core</div>
+          <p class="principle-desc">
+            Email parsing, task briefing, and calendar writes use regex and osascript
+            directly — not fragile LLM pipelines on critical paths. The AI handles interpretation;
+            scripts handle execution.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COMPONENT SUMMARY -->
+    <section class="section" aria-labelledby="components-heading">
+      <span class="eyebrow">Components</span>
+      <h2 class="section-heading" id="components-heading">Every moving part</h2>
+
+      <div class="component-list" role="list">
+
+        <div class="component-row" style="border-left-color: var(--zone-ai);" role="listitem">
+          <div class="component-row-header">
+            <span class="component-name">Claude LLM (Anthropic Sonnet)</span>
+            <span class="type-badge">AI Engine</span>
+          </div>
+          <p class="component-desc">
+            Processes every iMessage the family sends. Reads and writes the task board,
+            manages calendar events, and runs research requests.
+          </p>
+        </div>
+
+        <div class="component-row" style="border-left-color: var(--zone-interface);" role="listitem">
+          <div class="component-row-header">
+            <span class="component-name">iMessage Channel</span>
+            <span class="type-badge">Interface</span>
+          </div>
+          <p class="component-desc">
+            The family's primary way of talking to Zazu. Uses an MCP plugin that reads
+            Messages.app — no separate app needed.
+          </p>
+        </div>
+
+        <div class="component-row" style="border-left-color: var(--zone-interface);" role="listitem">
+          <div class="component-row-header">
+            <span class="component-name">Board Web App</span>
+            <span class="type-badge">Interface</span>
+          </div>
+          <p class="component-desc">
+            A visual task board served on port 3000, accessible from any device on the
+            family's Tailscale network.
+          </p>
+        </div>
+
+        <div class="component-row" style="border-left-color: var(--zone-data);" role="listitem">
+          <div class="component-row-header">
+            <span class="component-name">board-data.json</span>
+            <span class="type-badge">Data Store</span>
+          </div>
+          <p class="component-desc">
+            The central task store. 200KB+ of household tasks, reminders, and history.
+            Written atomically, snapshot to git every night.
+          </p>
+        </div>
+
+        <div class="component-row" style="border-left-color: var(--zone-automation);" role="listitem">
+          <div class="component-row-header">
+            <span class="component-name">Gmail Scanner</span>
+            <span class="type-badge">Automation</span>
+          </div>
+          <p class="component-desc">
+            Scans family email via IMAP every 2 hours. Extracts action items, processes
+            AJ's daycare updates, and feeds the Friday digest.
+          </p>
+        </div>
+
+        <div class="component-row" style="border-left-color: var(--zone-data);" role="listitem">
+          <div class="component-row-header">
+            <span class="component-name">Apple Calendar</span>
+            <span class="type-badge">Data Store</span>
+          </div>
+          <p class="component-desc">
+            The Family calendar, shared to both iPhones via iCloud. Written by Zazu using
+            <code>osascript</code> — no API keys required.
+          </p>
+        </div>
+
+        <div class="component-row" style="border-left-color: var(--zone-automation);" role="listitem">
+          <div class="component-row-header">
+            <span class="component-name">launchd Jobs (6)</span>
+            <span class="type-badge">Automation</span>
+          </div>
+          <p class="component-desc">
+            Six scheduled jobs: morning brief at 7am, email scan every 2h, AJ digest on
+            Fridays, newsletter scan at 9am, connectivity watchdog every 15min, midnight
+            git snapshot.
+          </p>
+        </div>
+
+        <div class="component-row" style="border-left-color: var(--zone-ai);" role="listitem">
+          <div class="component-row-header">
+            <span class="component-name">Hermes / Ollama</span>
+            <span class="type-badge">Local AI</span>
+          </div>
+          <p class="component-desc">
+            Local LLM (<code>qwen3:4b</code>) for deterministic subtasks that don't need
+            the full Sonnet model. Runs entirely on-device.
+          </p>
+        </div>
+
+        <div class="component-row" style="border-left-color: var(--zone-data);" role="listitem">
+          <div class="component-row-header">
+            <span class="component-name">Finance Pipeline</span>
+            <span class="type-badge">Analytics</span>
+          </div>
+          <p class="component-desc">
+            A six-phase Python pipeline that processes bank and investment data monthly
+            and delivers a household financial summary.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- QUICK NAVIGATION -->
+    <section class="section" aria-labelledby="explore-heading">
+      <span class="eyebrow">Explore</span>
+      <h2 class="section-heading" id="explore-heading">Dive deeper</h2>
+
+      <div class="quick-nav">
+
+        <a class="quick-card" href="components.html" aria-label="Components — Deep dive into every component">
+          <span class="quick-card-arrow" aria-hidden="true">→</span>
+          <div class="quick-card-title">Components</div>
+          <p class="quick-card-desc">Deep dive into every component: inputs, outputs, failure modes.</p>
+        </a>
+
+        <a class="quick-card" href="data-flows.html" aria-label="Data Flows — How information moves through the system">
+          <span class="quick-card-arrow" aria-hidden="true">→</span>
+          <div class="quick-card-title">Data Flows</div>
+          <p class="quick-card-desc">How information moves from email and iMessage through the system.</p>
+        </a>
+
+        <a class="quick-card" href="user-scenarios.html" aria-label="Scenarios — Real example conversations with Zazu">
+          <span class="quick-card-arrow" aria-hidden="true">→</span>
+          <div class="quick-card-title">Scenarios</div>
+          <p class="quick-card-desc">What Dad and Mom can actually do — with real example conversations.</p>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- FOOTER NOTE -->
+    <p class="footer-note">
+      Built to be reproducible. See <code>setup.md</code> for a step-by-step guide to running
+      your own instance.
+    </p>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    Nyche Family System · Designed &amp; built by Nana Essilfie-Conduah · 2026
+  </footer>
+
+</body>
+</html>
