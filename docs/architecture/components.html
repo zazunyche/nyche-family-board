@@ -1452,7 +1452,7 @@
           <div class="zone-header">
             <span class="zone-icon" aria-hidden="true">⏱</span>
             <span class="zone-name" id="zone-automation-heading">Automation</span>
-            <span class="zone-count">6 launchd jobs</span>
+            <span class="zone-count">7 launchd jobs</span>
           </div>
 
           <div class="zone-body triple-col">
@@ -1585,6 +1585,43 @@
                 <div class="dep-row">
                   <span class="dep-label">Alerts</span>
                   <span class="dep-vals">digest iMessage to Dad + Mom</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- daily-learning -->
+            <div class="comp-card">
+              <div class="card-header">
+                <span class="card-name">daily-learning</span>
+                <span class="type-badge badge-automation">Automation</span>
+              </div>
+              <div class="card-automation-meta">
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Label</span>
+                  <span class="automation-meta-val">com.zazu.daily-learning</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Schedule</span>
+                  <span class="automation-meta-val">Daily 8:00am (weekdays)</span>
+                </div>
+                <div class="automation-meta-row">
+                  <span class="automation-meta-key">Script</span>
+                  <span class="automation-meta-val">daily-learning.sh</span>
+                </div>
+              </div>
+              <p class="card-desc">Delivers a structured AI Agents learning curriculum to Dad via iMessage — one lesson per weekday morning. The 50-day course (222+ concept snippets, stored in <code>learning/curriculum.json</code>) was authored by Zazu and covered AI fundamentals, agent architectures, MCP, tool-use, multi-agent patterns, and production deployment. Module 1 (19 lessons) ran Aug–Nov 2026 before being paused.</p>
+              <div class="card-deps">
+                <div class="dep-row">
+                  <span class="dep-label">Reads from</span>
+                  <span class="dep-vals">learning/curriculum.json (50 lessons, 222 snippets)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Tracks progress</span>
+                  <span class="dep-vals">learning/progress.json (day index + completion state)</span>
+                </div>
+                <div class="dep-row">
+                  <span class="dep-label">Alerts</span>
+                  <span class="dep-vals">iMessage to Dad — lesson text + quiz prompt</span>
                 </div>
               </div>
             </div>
